@@ -1,4 +1,8 @@
 # Wreck & Relax
+## 1.9.2 · December 20, 2026
+- 0 · Gravity gun — click solid furniture or loose debris within 14 meters to grab it. Aim and click again to launch, or press G to drop.
+- Minus (−) · Wrecking ball — aim at a wall and click to swing a suspended steel ball through the target. Stand 4–15 meters away for best results.
+- Hold Q to choose from eleven tools. Switching tools releases a held object or ends the swing.
 ## 1.9.1 · December 20, 2026
 - Hold left mouse or Enter to keep firing any of the three new tools.
 - 7 · Minigun — spinning barrels and rapid tracers with a little spread.
