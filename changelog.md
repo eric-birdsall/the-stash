@@ -1,5 +1,10 @@
 # Wreck & Relax
 
+## 3.3 · December 20, 2026
+- Open the pause screen to select High, Balanced or Performance graphics. Balanced lowers resolution and shadow detail. Performance lowers resolution further and turns off shadows. Your choice is saved when storage is available.
+- Enable FPS to see the frame rate while playing.
+- Grouped intact building pieces for rendering, reduced collision and trajectory checks, and cut background rendering while paused.
+
 ## 3.2 · December 20, 2026
 - Play local Hide & Seek matches to three points. Roles swap after each round. R advances to the next round or starts a rematch after the final score.
 - Easy gives full tracking. Normal gives hot/cold clues. Hard removes tracking. Extreme removes tracking and limits ammo to 30 per search.
