@@ -1,4 +1,9 @@
 # Wreck & Relax
+## 1.7 · December 19, 2026
+- Explosions light up the scene, throw fireballs and leave drifting smoke, darkened building pieces and scorch marks on the ground.
+- Impacts kick up dust and broken windows scatter glinting glass. Press F to watch the effects in slow motion.
+- Listen for distinct tool sounds, breaking glass, falling rubble and creaking supports before a collapse.
+- Adjust camera shake on the start or pause screen. Slide all the way left to disable it.
 ## 1.6 · December 19, 2026
 - Watch for cracks after lighter hits. Glass shatters quickly, wood splinters, and the brick course and concrete base resist more damage.
 - Remove supporting walls to bring down sections of the upper floor and roof in stages. Try slow motion with F.
