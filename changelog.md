@@ -1,5 +1,11 @@
 # Wreck & Relax
 
+## 3.2 · December 20, 2026
+- Play local Hide & Seek matches to three points. Roles swap after each round. R advances to the next round or starts a rematch after the final score.
+- Easy gives full tracking. Normal gives hot/cold clues. Hard removes tracking. Extreme removes tracking and limits ammo to 30 per search.
+- In Extreme, rockets, cluster bombs, charges and wrecking ball swings cost 3. Cannon shots and gravity launches cost 2. Minigun shots and laser pulses cost 1. The hammer, bat and chainsaw are free.
+- Switching maps, modes or difficulty resets the match. Solo records are separate.
+
 ## 3.1 · December 20, 2026
 - Choose 2P Hide & Seek on any map. Player 2 looks away while Player 1 hides the briefcase.
 - Player 1 has 60 seconds. Press H to switch between stashing inside furniture or cargo and placing on a clear surface. Click within six meters to place or reposition. Enter finishes early. Without a placement, Player 2 wins by default.
