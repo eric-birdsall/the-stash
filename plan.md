@@ -27,3 +27,9 @@ These are proposed milestones after the V1.6 physics overhaul. Playtest each rel
 ## Phase 2 — Timed and competitive play
 
 Keep unlimited Zen Mode available alongside time trials, competitive demolition, precision challenges and limited loadouts.
+
+### Find the Briefcase (working title)
+
+An item is hidden somewhere in the building. Players demolish walls, floors and furniture to uncover it before the countdown ends. Finding the item in time wins the round.
+
+Try a briefcase first. Choose the final item and round length after playtesting.
