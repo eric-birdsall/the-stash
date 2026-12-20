@@ -1,5 +1,10 @@
 # Wreck & Relax
 
+## 4.0 · December 20, 2026
+- Pick Downtown or press 6 in the map menu. All five buildings share one world, with streets, crosswalks and a park with breakable benches and trees.
+- Follow the yellow arrow on the minimap. Hold Shift to sprint faster downtown, or use Space and C to fly.
+- Damage persists across districts until you rebuild the entire city with R in Zen Mode. The existing solo and two-player briefcase rules also work on Downtown.
+
 ## 3.3 · December 20, 2026
 - Open the pause screen to select High, Balanced or Performance graphics. Balanced lowers resolution and shadow detail. Performance lowers resolution further and turns off shadows. Your choice is saved when storage is available.
 - Enable FPS to see the frame rate while playing.
