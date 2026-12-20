@@ -1,4 +1,10 @@
 # Wreck & Relax
+## 1.9.1 · December 20, 2026
+- Hold left mouse or Enter to keep firing any of the three new tools.
+- 7 · Minigun — spinning barrels and rapid tracers with a little spread.
+- 8 · Chainsaw — move within 2.35 meters to cut through nearby pieces. Wood cuts fastest.
+- 9 · Laser cutter — keep the red beam on one piece for precise damage.
+- Hold Q to select from all nine weapons.
 ## 1.8 · December 20, 2026
 - Explore a three-story house with a basement workshop and an attached garage. Enter from the front and turn left for the stairs. The basement stairs descend from the back of the stairwell.
 - Smash kitchen appliances, dining furniture, bookshelves, bedroom suites, bathrooms and a car built from separate parts.
