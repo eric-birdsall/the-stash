@@ -1,5 +1,10 @@
 # Wreck & Relax
 
+## 2.1 · December 20, 2026
+- Choose Office Tower from the map menu. Explore a lobby, four floors of cubicles and a sixth-floor boardroom.
+- Walk straight through the main entrance to the gold elevator platform. E calls the lift or rides up one floor. B rides down. Stairs are on the left.
+- Shatter glass walls, toss office furniture and take out steel columns to collapse the floors above them.
+
 ## 2.0 · December 20, 2026
 - Pick the Suburban House or Industrial Warehouse from the new preview menu. Your last choice is saved on this device when browser storage is available.
 - Press M to reopen the menu. Select the current map to resume, switch to start fresh, or press R during play to rebuild.
