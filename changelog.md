@@ -1,5 +1,9 @@
 # Wreck & Relax
 
+## 2.2 · December 20, 2026
+- Pick Apartment Complex from the map menu. Explore eight furnished apartments across four floors, with shared stairs, bedrooms, kitchens and breakable balconies.
+- The display shows the current floor or unit number. Take the stairs on the left and use the hallway on the right to reach the next flight.
+
 ## 2.1 · December 20, 2026
 - Choose Office Tower from the map menu. Explore a lobby, four floors of cubicles and a sixth-floor boardroom.
 - Walk straight through the main entrance to the gold elevator platform. E calls the lift or rides up one floor. B rides down. Stairs are on the left.
