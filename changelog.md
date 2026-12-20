@@ -1,4 +1,9 @@
 # Wreck & Relax
+## 1.6 · December 19, 2026
+- Watch for cracks after lighter hits. Glass shatters quickly, wood splinters, and the brick course and concrete base resist more damage.
+- Remove supporting walls to bring down sections of the upper floor and roof in stages. Try slow motion with F.
+- Blasts throw furniture and loose rubble. Hard impacts chip debris and can damage nearby building pieces.
+- Rubble accumulates until you rebuild with R. The game keeps up to 280 loose bodies and 1,400 small fragments.
 ## 1.5 · December 19, 2026
 - Select 5 to see the cluster bomb’s dotted flight path. The ring marks where it splits, either on impact or when its fuse runs out in midair.
 ## 1.4 · December 19, 2026
