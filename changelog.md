@@ -1,5 +1,10 @@
 # Wreck & Relax
 
+## 2.0 · December 20, 2026
+- Pick the Suburban House or Industrial Warehouse from the new preview menu. Your last choice is saved on this device when browser storage is available.
+- Press M to reopen the menu. Select the current map to resume, switch to start fresh, or press R during play to rebuild.
+- Explore eight loaded racks, a loading bay, glass skylights and steel roof supports. Try taking out a bottom rack leg or a column along the side wall.
+
 ## Kids Mode 1.1 · December 20, 2026
 - [Tumble Town](https://eric-birdsall.github.io/wreck-and-relax/kids/) now has three picture buttons at the top. Pick the Ice Castle, Candy Cottage or Rocket Tower.
 - Switching buildings starts fresh. The green arrow rebuilds the current selection.
