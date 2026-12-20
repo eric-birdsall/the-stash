@@ -1,4 +1,6 @@
 # Wreck & Relax
+## 1.5 · December 19, 2026
+- Select 5 to see the cluster bomb’s dotted flight path. The ring marks where it splits, either on impact or when its fuse runs out in midair.
 ## 1.4 · December 19, 2026
 - The toolbar and Q wheel now use matching weapon icons.
 - Select 6 to preview a throw. Mint dots trace the flight and a ring marks the landing point. Click to toss a sticky charge and press X to detonate all charges, even in midair.
