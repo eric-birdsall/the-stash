@@ -1,5 +1,10 @@
 # Wreck & Relax
 
+## 2.3 · December 20, 2026
+- Press M and choose Shopping Center or press 5 in the map menu.
+- Explore four shops selling toys, plants, electronics and sporting goods. Break glass displays or grab merchandise with the gravity gun.
+- Follow the central aisle to the food court. The skylights and roof bays above the shops have destructible supports.
+
 ## 2.2 · December 20, 2026
 - Pick Apartment Complex from the map menu. Explore eight furnished apartments across four floors, with shared stairs, bedrooms, kitchens and breakable balconies.
 - The display shows the current floor or unit number. Take the stairs on the left and use the hallway on the right to reach the next flight.
