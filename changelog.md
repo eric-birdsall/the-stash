@@ -1,4 +1,8 @@
 # Wreck & Relax
+## 1.8 · December 20, 2026
+- Explore a three-story house with a basement workshop and an attached garage. Enter from the front and turn left for the stairs. The basement stairs descend from the back of the stairwell.
+- Smash kitchen appliances, dining furniture, bookshelves, bedroom suites, bathrooms and a car built from separate parts.
+- Break pipes and electrical fittings for sprays and sparks.
 ## 1.7 · December 19, 2026
 - Explosions light up the scene, throw fireballs and leave drifting smoke, darkened building pieces and scorch marks on the ground.
 - Impacts kick up dust and broken windows scatter glinting glass. Press F to watch the effects in slow motion.
