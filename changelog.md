@@ -1,4 +1,6 @@
 # Wreck & Relax
+## 1.3 · December 19, 2026
+- Hold Q to pause the action and open the weapon wheel. Move the mouse toward a weapon and release Q to equip it. Keys 1–6 still work.
 ## 1.2 · December 19, 2026
 - Press 4 and click to fire rockets that explode on impact.
 - Press 5 and click to lob a cluster bomb. It scatters seven smaller bombs.
