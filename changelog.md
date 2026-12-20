@@ -1,5 +1,15 @@
 # Wreck & Relax
 
+## 4.1 · December 20, 2026
+- Hold Q for the eight-tool wheel. The cannon, bat and chainsaw have been retired.
+- 1 Sledgehammer — hold and release for a stronger swing. 2 Minigun — watch the heat meter and let the barrels cool.
+- 3 Rocket launcher — larger blast and stronger recoil. 4 Cluster bombs — hold to extend the arc, then release.
+- 5 Remote charges — Z detonates the charge nearest your aim or the oldest if none is in sight. X detonates all.
+- 6 Laser cutter — cut solid rectangular panels into two moving pieces. Glass shatters.
+- 7 Gravity gun — grab wall sections, furniture or debris. Click again to launch or G to drop.
+- 8 Wrecking ball — click to swing, steer with left/right arrows and boost or brake with up/down.
+- Extreme mode keeps the hammer free. Cannon and chainsaw ammo rules no longer apply.
+
 ## 4.0 · December 20, 2026
 - Pick Downtown or press 6 in the map menu. All five buildings share one world, with streets, crosswalks and a park with breakable benches and trees.
 - Follow the yellow arrow on the minimap. Hold Shift to sprint faster downtown, or use Space and C to fly.
