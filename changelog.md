@@ -1,4 +1,8 @@
 # Wreck & Relax
+## 1.2 · December 19, 2026
+- Press 4 and click to fire rockets that explode on impact.
+- Press 5 and click to lob a cluster bomb. It scatters seven smaller bombs.
+- Press 6 and click a surface within three meters to attach a charge. Press X with any tool to detonate all charges.
 ## 1.1 · December 19, 2026
 - Open the changelog from the start or pause screen, or press L during play.
 - Check Last Updated under the game title to see when your copy was built.
