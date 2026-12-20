@@ -1,5 +1,11 @@
 # Wreck & Relax
 
+## 3.0 · December 20, 2026
+- Choose Find the Briefcase on any of the five maps. You have 90 seconds to uncover the gold case and move within 2.25 meters to collect it.
+- Follow the distance and height clues. Break furniture or cargo to expose the case, then follow the direction hint. The case survives explosions.
+- R restarts with a new hiding spot. Pausing and opening the weapon wheel stop the timer. Slow motion does not.
+- Beat your best time on each map. Records are saved in this browser when local storage is available. Zen Mode remains untimed.
+
 ## 2.3 · December 20, 2026
 - Press M and choose Shopping Center or press 5 in the map menu.
 - Explore four shops selling toys, plants, electronics and sporting goods. Break glass displays or grab merchandise with the gravity gun.
