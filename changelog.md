@@ -1,5 +1,11 @@
 # Wreck & Relax
 
+## 3.1 · December 20, 2026
+- Choose 2P Hide & Seek on any map. Player 2 looks away while Player 1 hides the briefcase.
+- Player 1 has 60 seconds. Press H to switch between stashing inside furniture or cargo and placing on a clear surface. Click within six meters to place or reposition. Enter finishes early. Without a placement, Player 2 wins by default.
+- Pass the computer at the private handoff screen. Player 2 starts from the original spawn with 120 seconds, hot/cold clues and all tools. Uncover the case and approach within 2.25 meters with a clear line of sight.
+- Local results are separate from solo best times.
+
 ## 3.0 · December 20, 2026
 - Choose Find the Briefcase on any of the five maps. You have 90 seconds to uncover the gold case and move within 2.25 meters to collect it.
 - Follow the distance and height clues. Break furniture or cargo to expose the case, then follow the direction hint. The case survives explosions.
