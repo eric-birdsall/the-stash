@@ -1,4 +1,7 @@
 # Wreck & Relax
+## 1.4 · December 19, 2026
+- The toolbar and Q wheel now use matching weapon icons.
+- Select 6 to preview a throw. Mint dots trace the flight and a ring marks the landing point. Click to toss a sticky charge and press X to detonate all charges, even in midair.
 ## 1.3 · December 19, 2026
 - Hold Q to pause the action and open the weapon wheel. Move the mouse toward a weapon and release Q to equip it. Keys 1–6 still work.
 ## 1.2 · December 19, 2026
