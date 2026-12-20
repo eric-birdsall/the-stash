@@ -1,4 +1,10 @@
 # Wreck & Relax
+
+## Kids Mode 1.0 · December 20, 2026
+- Open [Tumble Castle](https://eric-birdsall.github.io/wreck-and-relax/kids/) for a separate fixed-camera sandbox.
+- Pick a bouncy ball, squeaky hammer or three-second tornado and click the castle. The green arrow rebuilds all 261 blocks. The speaker turns sound on or off.
+- No timer, score, keyboard controls or links to the regular game.
+
 ## 1.9.2 · December 20, 2026
 - 0 · Gravity gun — click solid furniture or loose debris within 14 meters to grab it. Aim and click again to launch, or press G to drop.
 - Minus (−) · Wrecking ball — aim at a wall and click to swing a suspended steel ball through the target. Stand 4–15 meters away for best results.
