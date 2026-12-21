@@ -1,5 +1,13 @@
 # Wreck & Relax
 
+## 6.0 · December 21, 2026
+- Downtown now streams its districts by distance. Within about 30 m a building has full physics. From 30 to 60 m it is drawn without physics or shadows. From 60 to 120 m small interior pieces are hidden. Beyond 120 m the building is replaced by a simple skyline block.
+- Every piece has a stable ID. Leave a district and come back during the same round to find the same missing walls, cracks, scorch marks, opened door and lift floor. Rebuilding or starting a new round restores everything.
+- Rockets, tank shells and moving debris wake up the buildings in their path before they hit. Districts with an active collapse, fire, armed drum or attached charge stay fully simulated until they settle.
+- The briefcase's building stays loaded for the whole round, including the Hide & Seek handoff.
+- Fixed collapse debris that kept jiggling and never settled. Debris now comes to rest within seconds and turns into walkable rubble, so physics stays light after a collapse.
+- Diagnostics shows how many districts are active, drawn without physics, exterior-only or skyline blocks.
+
 ## 5.9 · December 21, 2026
 - Press ` (backquote) or tick Diagnostics in the pause menu to see frame time, 95th-percentile frame time, the worst stall and slow frames. It also shows physics and render time, moving and sleeping debris, draw calls, triangles, physics bodies and map load time.
 - Copy report puts those numbers on the clipboard along with the game version, map, graphics quality, resolution, browser and graphics card.
