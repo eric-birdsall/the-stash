@@ -1,5 +1,14 @@
 # Wreck & Relax
 
+## 4.2 · December 20, 2026
+- Downtown has five drivable vehicles parked around the central intersection. Follow the yellow dots and press E nearby to enter or exit. Your eight tools stay on Q when on foot.
+- W/S drives forward or reverses. A/D steers. Move the mouse to look and aim. Click or press Enter for the vehicle action.
+- Bulldozer — ram through walls. Monster truck — boost and use Space to jump.
+- Excavator — grab a wall or loose debris, then throw it or press G to drop it.
+- Mobile crane — swing the wrecking ball. Steer with left/right arrows, boost with up and brake with down.
+- Tank — aim the turret and fire explosive shells.
+- Fixed occasional missed hits on round props near collision grid boundaries.
+
 ## 4.1 · December 20, 2026
 - Hold Q for the eight-tool wheel. The cannon, bat and chainsaw have been retired.
 - 1 Sledgehammer — hold and release for a stronger swing. 2 Minigun — watch the heat meter and let the barrels cool.
