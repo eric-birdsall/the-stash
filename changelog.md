@@ -1,5 +1,10 @@
 # Wreck & Relax
 
+## 4.3 · December 21, 2026
+- Downtown Find the Briefcase — Easy allows all five vehicles. Normal starts with the bulldozer, excavator and monster truck. Hard and Extreme are on foot. The solo timer and clues stay the same.
+- Downtown 2P Hide & Seek — choose Off (default), Restricted (bulldozer, excavator and mobile crane) or Unrestricted (all five). Only the seeker can drive. Changing this rule starts a fresh match.
+- Downtown Zen Mode keeps all five vehicles.
+
 ## 4.2 · December 20, 2026
 - Downtown has five drivable vehicles parked around the central intersection. Follow the yellow dots and press E nearby to enter or exit. Your eight tools stay on Q when on foot.
 - W/S drives forward or reverses. A/D steers. Move the mouse to look and aim. Click or press Enter for the vehicle action.
