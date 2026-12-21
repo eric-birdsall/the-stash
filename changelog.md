@@ -1,5 +1,12 @@
 # Wreck & Relax
 
+## 5.1 · December 21, 2026
+- Hold V to scan on foot or in a vehicle. Follow the compass arrow, elevation hint and distance. Faster stereo beeps and more signal bars mean you’re getting closer.
+- Solo difficulty now controls range and battery on every map. Easy gives 90 m / 36 s, Normal 42 m / 24 s, Hard 22 m / 16 s and Extreme 12 m / 10 s.
+- Release V to save power. A new search restores the battery. Hot/cold and close-range hiding clues still work without power.
+- Electrical faults block scans within 6 m for four seconds. Move away or release V while the signal clears.
+- In local Hide & Seek, only Easy and Normal seekers can scan. Hard and Extreme keep their no-clue rules.
+
 ## 5.0 · December 21, 2026
 - Find the Briefcase now opens first. Start a 90-second search on your last map, choose another location, or jump into local Hide & Seek, Zen Mode or Kids Mode.
 - Look for locked safes, false walls and rubble piles on every search map. Depending on the building, the case can also hide in floors, ceilings, appliances, cargo, furniture or the garage car.
