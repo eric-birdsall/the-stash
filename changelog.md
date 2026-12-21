@@ -1,5 +1,13 @@
 # Wreck & Relax
 
+## 5.2 · December 21, 2026
+- Open Loadout before a search to pick up to three weapons alongside the unlimited sledgehammer. Try Balanced, Precision or Demolition. The browser remembers your last played kit.
+- All equipped weapons draw from one ammo pool per search. Easy starts with 90, Normal 60, Hard 45 and Extreme 30.
+- Minigun bullets and laser pulses cost 1 each. Gravity throws cost 2. Rockets, cluster bombs, remote charges and wrecking ball swings cost 3 each. Detonating placed charges is free.
+- Downtown excavator throws cost 2. Crane swings and tank shells cost 3. Driving, ramming and jumping are free.
+- Hold Q to see your kit and costs. Number keys keep their usual assignments. Press 1 for the hammer when ammo runs low.
+- Local seekers use the same kit with fresh ammo each round. Changing gear starts a new match. Zen Mode keeps every tool and unlimited ammo.
+
 ## 5.1 · December 21, 2026
 - Hold V to scan on foot or in a vehicle. Follow the compass arrow, elevation hint and distance. Faster stereo beeps and more signal bars mean you’re getting closer.
 - Solo difficulty now controls range and battery on every map. Easy gives 90 m / 36 s, Normal 42 m / 24 s, Hard 22 m / 16 s and Extreme 12 m / 10 s.
