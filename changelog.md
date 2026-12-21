@@ -1,5 +1,12 @@
 # Wreck & Relax
 
+## 4.4 · December 21, 2026
+- Destruction Physics 2.0 — weaken the office tower’s columns to overload an entire storey. Lower floors carry more weight. Watch for cracks, bending steel and a cascading collapse.
+- Cracks spread as damage builds. Wood splinters, glass scatters thin shards and concrete sheds chunks. Heavy falling pieces can break through other structures.
+- Debris forms persistent piles you can climb and drive over. Rebuilding clears the rubble.
+- Vehicle impacts depend on weight and speed. Solid obstacles slow vehicles, and loose pieces get pushed aside.
+- Large collapses kick up more dust. Nearby impacts shake the camera more, with stereo sound that follows the direction of the collapse.
+
 ## 4.3 · December 21, 2026
 - Downtown Find the Briefcase — Easy allows all five vehicles. Normal starts with the bulldozer, excavator and monster truck. Hard and Extreme are on foot. The solo timer and clues stay the same.
 - Downtown 2P Hide & Seek — choose Off (default), Restricted (bulldozer, excavator and mobile crane) or Unrestricted (all five). Only the seeker can drive. Changing this rule starts a fresh match.
