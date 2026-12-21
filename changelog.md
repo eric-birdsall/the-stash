@@ -1,5 +1,12 @@
 # Wreck & Relax
 
+## 5.9 · December 21, 2026
+- Press ` (backquote) or tick Diagnostics in the pause menu to see frame time, 95th-percentile frame time, the worst stall and slow frames. It also shows physics and render time, moving and sleeping debris, draw calls, triangles, physics bodies and map load time.
+- Copy report puts those numbers on the clipboard along with the game version, map, graphics quality, resolution, browser and graphics card.
+- Benchmark · Downtown flies a fixed 32-second route through Downtown. It triggers the same office, rocket, fuel drum and apartment destruction every run, so before and after results can be compared.
+- Most decorations, glass and rounded pieces now render in shared batches. Downtown draws about a fifth as many separate objects.
+- Hammer swings, minigun and laser hits, blasts, the wrecking ball, grabbing and hiding placement now check only nearby pieces instead of the whole map. Debris-to-debris collision checks are about twice as fast.
+
 ## 5.8 · December 21, 2026
 - When a solo or local search runs out of time, the camera flies to the hiding spot. A flashing charge blasts away the cover and reveals the gold briefcase.
 - The round ends before the blast, so the reveal cannot damage a Fragile case or change the score or wreckage percentage.
