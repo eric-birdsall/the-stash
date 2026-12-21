@@ -1,5 +1,11 @@
 # Wreck & Relax
 
+## 4.5 · December 21, 2026
+- Look near each building entrance for red fuel drums, yellow electrical panels and blue hydrants. Aim at one to see what it does.
+- Break a fuel drum to set off a delayed blast. Nearby drums can detonate in sequence.
+- Damaged electrical fixtures spark and ignite nearby wood. The laser cutter can also start a fire. Flames spread, char wood and eventually destroy it.
+- Break a hydrant or pipe to extinguish nearby fires and keep the area wet for eight seconds. Rebuilding clears all fires, sprays and pending explosions.
+
 ## 4.4 · December 21, 2026
 - Destruction Physics 2.0 — weaken the office tower’s columns to overload an entire storey. Lower floors carry more weight. Watch for cracks, bending steel and a cascading collapse.
 - Cracks spread as damage builds. Wood splinters, glass scatters thin shards and concrete sheds chunks. Heavy falling pieces can break through other structures.
