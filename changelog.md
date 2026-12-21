@@ -1,5 +1,12 @@
 # Wreck & Relax
 
+## 5.0 · December 21, 2026
+- Find the Briefcase now opens first. Start a 90-second search on your last map, choose another location, or jump into local Hide & Seek, Zen Mode or Kids Mode.
+- Look for locked safes, false walls and rubble piles on every search map. Depending on the building, the case can also hide in floors, ceilings, appliances, cargo, furniture or the garage car.
+- Solo searches vary the type of hiding spot between rounds. Downtown gives you a building clue at long range. Get within 4.5 m for a clue about what to break.
+- After exposing the case, get within 2.25 m with a clear path to recover it. Run out of time and the results tell you what concealed it.
+- Local hiders can use the new spots too. Press H to switch between hiding inside an object and placing the case on a surface.
+
 ## 4.5 · December 21, 2026
 - Look near each building entrance for red fuel drums, yellow electrical panels and blue hydrants. Aim at one to see what it does.
 - Break a fuel drum to set off a delayed blast. Nearby drums can detonate in sequence.
