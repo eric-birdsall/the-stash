@@ -1,5 +1,13 @@
 # Wreck & Relax
 
+## 6.1 · December 21, 2026
+- Downtown has doubled. A new street grid adds Westside, with the eight-storey Grand Hotel, the Police Station and Corner Shops. East End adds the nine-storey Skyline Tower, Fountain Plaza and Maple School.
+- Every new building has a front entrance and a staircase to each floor. Rooms are furnished with desks, hotel beds, school desks, shop shelves or barred cells. Each has a fuel drum, electrical panel and hydrant row out front.
+- New towers rest on steel columns. Knock out enough ground-floor columns and the floors above give way.
+- In search modes, the new buildings get a safe, a rubble pile and a false wall like the original five.
+- The minimap now shows every block and its name. The location label shows the building, floor and neighborhood.
+- You can see further across the bigger city. Vehicles, walking, hiding spots and rubble cover the whole area.
+
 ## 6.0 · December 21, 2026
 - Downtown now streams its districts by distance. Within about 30 m a building has full physics. From 30 to 60 m it is drawn without physics or shadows. From 60 to 120 m small interior pieces are hidden. Beyond 120 m the building is replaced by a simple skyline block.
 - Every piece has a stable ID. Leave a district and come back during the same round to find the same missing walls, cracks, scorch marks, opened door and lift floor. Rebuilding or starting a new round restores everything.
