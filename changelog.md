@@ -1,5 +1,12 @@
 # Wreck & Relax
 
+## 6.2 · December 21, 2026
+- Downtown is now about five times its original size, with 26 buildings in seven neighborhoods: City Center, Westside, East End, Business District, Industrial Yards, Maple Heights and Market Streets.
+- New buildings include the Atlas, Meridian and Summit towers, City Bank, Mercy Hospital, the Grand Arcade, Market Hall, Fresh Foods and Fashion Row. There are also warehouse sheds, four courtyards of family homes, Riverside Park and a Community Garden.
+- City Bank has an underground vault. Take the stairs down to rows of safe deposit boxes and the cargo cage.
+- In Find the Briefcase on Downtown, the case is hidden in one neighborhood, and the hint names it. In Hide & Seek, the seeker's clue names the neighborhood too.
+- The minimap shows every neighborhood. Hidden building pieces no longer cost render time, so the larger city draws as fast as the old one.
+
 ## 6.1 · December 21, 2026
 - Downtown has doubled. A new street grid adds Westside, with the eight-storey Grand Hotel, the Police Station and Corner Shops. East End adds the nine-storey Skyline Tower, Fountain Plaza and Maple School.
 - Every new building has a front entrance and a staircase to each floor. Rooms are furnished with desks, hotel beds, school desks, shop shelves or barred cells. Each has a fuel drum, electrical panel and hydrant row out front.
