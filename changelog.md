@@ -1,5 +1,8 @@
 # Wreck & Relax
 
+## 5.6.1 · December 21, 2026
+- In Hide & Seek, a gold briefcase outline marks your placement through walls and furniture. It moves with each new placement and disappears before the seeker takes over.
+
 ## 5.6 · December 21, 2026
 - Local Hide & Seek now lets you name both players, pick who hides first and play to 1, 3 or 5 wins.
 - Choose 30, 60 or 90 seconds to hide and 60, 90, 120 or 180 seconds to search. The defaults remain 60 and 120 seconds.
