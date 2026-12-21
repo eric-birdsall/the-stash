@@ -1,5 +1,12 @@
 # Wreck & Relax
 
+## 5.7 · December 21, 2026
+- Hold V to preview the throw and release to deploy a detector. It sends one spherical pulse from its landing point through walls and floors.
+- After the pulse expands, green means the case is inside. Blue means the area is clear. The detector gives no direction, distance, elevation or marker. The result appears at the same time for every distance.
+- Each throw costs 50% battery and triggers a five-second cooldown. Battery recharges automatically at 5% per second. The detector uses no ammo or loadout slot.
+- Every solo player and local seeker gets the detector, including Hard and Extreme. Pulse radii are 8 m on Easy, 7 m on Normal, 6 m on Hard and 5 m on Extreme.
+- Removed live compass tracking, electrical interference and the close-range hiding object hint. Hiders keep their private placement outline.
+
 ## 5.6.2 · December 21, 2026
 - Local Hide & Seek has two briefcase durability settings. Indestructible is the default. In Fragile, destroying the case immediately gives the hider the round.
 - Blasts, sustained fire and heavy impacts can destroy a hidden case. Once exposed, direct weapon hits and fast debris can also break it. Breaking its cover alone is safe.
