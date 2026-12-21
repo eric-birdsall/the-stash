@@ -1,5 +1,15 @@
 # Wreck & Relax
 
+## 6.3 · December 21, 2026
+- Downtown is now a metropolitan map, ten times its original size, with 54 buildings across 12 neighborhoods.
+- Northgate has the City Stadium, with stands, floodlights and a scoreboard, plus a fire station, a library, apartments and Pine Court.
+- Rail Yards has Central Station, with its platform and a parked train, plus the Freight Depot, Rail Hotel, Tram Depot and Union Offices.
+- University has a science hall, an old library, a student union, a dormitory, a research tower and the Campus Quad. Lakeside has a resort, marina shops, a boat house, a park and Cedar Court.
+- South Meadows adds four more courts of homes, a clinic, a cinema and a second fire station.
+- Two construction sites, Harbor Point and Bayview, have unfinished upper floors, scaffolding and a tower crane you can bring down.
+- In Find the Briefcase on Downtown, you now start at the street corner closest to the named neighborhood, so the whole search fits in 90 seconds.
+- The minimap labels neighborhoods instead of single buildings. Distant blocks turn into skyline shapes a little sooner, behind slightly thicker haze, so the bigger city loads and runs as smoothly as before.
+
 ## 6.2 · December 21, 2026
 - Downtown is now about five times its original size, with 26 buildings in seven neighborhoods: City Center, Westside, East End, Business District, Industrial Yards, Maple Heights and Market Streets.
 - New buildings include the Atlas, Meridian and Summit towers, City Bank, Mercy Hospital, the Grand Arcade, Market Hall, Fresh Foods and Fashion Row. There are also warehouse sheds, four courtyards of family homes, Riverside Park and a Community Garden.
