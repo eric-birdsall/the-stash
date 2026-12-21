@@ -1,5 +1,11 @@
 # Wreck & Relax
 
+## 5.6.2 · December 21, 2026
+- Local Hide & Seek has two briefcase durability settings. Indestructible is the default. In Fragile, destroying the case immediately gives the hider the round.
+- Blasts, sustained fire and heavy impacts can destroy a hidden case. Once exposed, direct weapon hits and fast debris can also break it. Breaking its cover alone is safe.
+- Fragile rounds show a warning at handoff and during the search. The round recap reports what destroyed the case.
+- Solo searches keep an indestructible briefcase.
+
 ## 5.6.1 · December 21, 2026
 - In Hide & Seek, a gold briefcase outline marks your placement through walls and furniture. It moves with each new placement and disappears before the seeker takes over.
 
