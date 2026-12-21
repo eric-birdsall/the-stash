@@ -1,5 +1,10 @@
 # Wreck & Relax
 
+## 5.8 · December 21, 2026
+- When a solo or local search runs out of time, the camera flies to the hiding spot. A flashing charge blasts away the cover and reveals the gold briefcase.
+- The round ends before the blast, so the reveal cannot damage a Fragile case or change the score or wreckage percentage.
+- Click Skip or press Space, Enter or Esc to go straight to results.
+
 ## 5.7 · December 21, 2026
 - Hold V to preview the throw and release to deploy a detector. It sends one spherical pulse from its landing point through walls and floors.
 - After the pulse expands, green means the case is inside. Blue means the area is clear. The detector gives no direction, distance, elevation or marker. The result appears at the same time for every distance.
