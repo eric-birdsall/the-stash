@@ -1,5 +1,13 @@
 # Wreck & Relax
 
+## 5.6 · December 21, 2026
+- Local Hide & Seek now lets you name both players, pick who hides first and play to 1, 3 or 5 wins.
+- Choose 30, 60 or 90 seconds to hide and 60, 90, 120 or 180 seconds to search. The defaults remain 60 and 120 seconds.
+- Each turn starts behind a ready screen. Pass the computer without losing time or showing the hiding spot.
+- See match point, round winners, search times, hiding cover, ammo left and destruction at the end of each round.
+- Rematch swaps the opening hider. Changing match settings starts a new scorecard.
+- Downtown now blocks surface placements where seeker vehicles will spawn.
+
 ## 5.2 · December 21, 2026
 - Open Loadout before a search to pick up to three weapons alongside the unlimited sledgehammer. Try Balanced, Precision or Demolition. The browser remembers your last played kit.
 - All equipped weapons draw from one ammo pool per search. Easy starts with 90, Normal 60, Hard 45 and Extreme 30.
