@@ -40,6 +40,7 @@ The multipliers refer to map **area** at roughly today's building density. The p
 | V6.1 | Expand Downtown to 2× | 10 | 10,932 |
 | V6.2 | Add neighborhoods for 5× | 25 | 27,330 |
 | V6.3 | Build out a 10× metropolitan city | 50 | 54,660 |
+| V6.4 | Remove map-size limits and grow to 20–30× | 100–150 | 95,000–140,000 |
 
 **Actual results**
 
@@ -115,6 +116,20 @@ Treat these distances as tuning values. Keep nearby gameplay responsive even whe
 - [x] Reach roughly 50 buildings with a bounded number of fully simulated districts.
 - [x] Stress-test high-speed traversal, simultaneous collapses, long-range shots, chain reactions, repeated visits and full resets.
 - [x] Verify that a larger city still supports useful search zones, reliable scoring and a clear timeout reveal.
+
+### V6.4 · Scale past the metropolitan map
+
+Per-frame cost depends on the area around the player, not the size of the map. The Chrome run on V6.3 had about 20,000 of 47,500 pieces loaded and 4 districts fully simulated, and used under a fifth of the frame budget. Each item below fixes something that still grows with the whole map. Do them before adding buildings.
+
+- [ ] **Precompute piece counts.** Right now `survey()` builds every district once at map load just to count its pieces for the wrecked percentage. Store the count for each district and challenge setting ahead of time. Keep a check in the tests that the stored counts still match the generators. Goal: map load stays under 300 ms however large the map gets.
+- [ ] **Spread district loading over frames.** One district takes up to about 40 ms to build, all within one frame (this was the 50 ms worst frame in Chrome). Split `generate` and `loadDistrict` into chunks with a per-frame time budget. Look further ahead in the direction of travel when driving. Goal: no streaming frame over 20 ms at vehicle top speed.
+- [ ] **Make the minimap zoom.** Center a zoomed view on the player, showing nearby building names and the case's neighborhood outline in search modes. Keep the whole-city view for the map screen or a toggle.
+- [ ] **Scale the rubble limit.** Make the 4,096 persistent rubble slots per neighborhood or per district, or remove the oldest piles only when they are far away. Long demolition sessions on a big map should not delete rubble the player can see.
+- [ ] **Tune search and travel.** Recheck search start points, Hide & Seek hiding limits, detector range and where vehicles park. Consider vehicle spawns at neighborhood edges so crossing the map stays quick.
+- [ ] **Grow the map.** Add rows and columns to `stageGrid` (cityStage 4) and fill them from the building kit: about 100–150 buildings in 18–24 neighborhoods. Ideas: an airport apron with hangars, a harbor with cranes and containers, an old town of narrow brick terraces, a power plant, a mall district and a hilltop suburb.
+- [ ] **Benchmark against the same targets.** Run the Chrome benchmark and the stress tests again: 60 FPS, 95th percentile at or under 20 ms, no stall over 100 ms outside a load. Also record a run on the Balanced setting or a lower-end device.
+
+Beyond about 30× the original area, revisit the Web Worker and physics engine options below before growing further.
 
 ### Decisions and notes from the build
 
