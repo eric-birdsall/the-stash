@@ -226,12 +226,12 @@
 - Explore eight loaded racks, a loading bay, glass skylights and steel roof supports. Try taking out a bottom rack leg or a column along the side wall.
 
 ## Kids Mode 1.1 · December 20, 2026
-- [Tumble Town](https://eric-birdsall.github.io/wreck-and-relax/kids/) now has three picture buttons at the top. Pick the Ice Castle, Candy Cottage or Rocket Tower.
+- [Tumble Town](https://eric-birdsall.github.io/the-stash/kids/) now has three picture buttons at the top. Pick the Ice Castle, Candy Cottage or Rocket Tower.
 - Switching buildings starts fresh. The green arrow rebuilds the current selection.
 - Bouncy balls and hammer hits have more push.
 
 ## Kids Mode 1.0 · December 20, 2026
-- Open [Tumble Castle](https://eric-birdsall.github.io/wreck-and-relax/kids/) for a separate fixed-camera sandbox.
+- Open [Tumble Castle](https://eric-birdsall.github.io/the-stash/kids/) for a separate fixed-camera sandbox.
 - Pick a bouncy ball, squeaky hammer or three-second tornado and click the castle. The green arrow rebuilds all 261 blocks. The speaker turns sound on or off.
 - No timer, score, keyboard controls or links to the regular game.
 

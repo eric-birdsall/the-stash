@@ -6,7 +6,7 @@
 
 ## Direction
 
-Keep the game playable from [the GitHub Pages link](https://eric-birdsall.github.io/wreck-and-relax/) in Chrome. Grow Downtown in stages by optimizing the existing engine, activating nearby buildings and streaming neighborhoods. Preserve destruction when the player leaves a district and returns during the same round.
+Keep the game playable from [the GitHub Pages link](https://eric-birdsall.github.io/the-stash/) in Chrome. Grow Downtown in stages by optimizing the existing engine, activating nearby buildings and streaming neighborhoods. Preserve destruction when the player leaves a district and returns during the same round.
 
 Find the Briefcase remains the flagship mode. Larger maps should give players more interesting places to search while keeping the case reachable within the time limit.
 
@@ -244,7 +244,7 @@ Find the Briefcase became the main mode, so the game is now **The Stash**.
 - [x] Every player-facing "case"/"briefcase" is now "stash", and the thrown detector is a **tracker**. Round results say "Stash destroyed".
 - [x] Unchanged on purpose: the storage keys (`case-v1-…`, `case-kit-v1`, `wreck-…`), so best times, loadouts and settings carry over; internal names like `prize`, `caseOutline` and `round.detector`; old changelog entries.
 - Test fix: the loadout test aimed the gravity gun at the house right after starting a solo search, but a solo search starts at the stash's neighborhood and can unload the house. It now calls `atHouse()` first.
-- Not done yet: the GitHub repo and web address are still `wreck-and-relax`. Renaming them is a separate step that needs the user's go-ahead.
+- [x] The GitHub repo is now `eric-birdsall/the-stash`, served at https://eric-birdsall.github.io/the-stash/, and the local folder is `Games/the-stash`. GitHub doesn't forward the old Pages address (`/wreck-and-relax/`).
 
 ### Decisions and notes from the build
 
