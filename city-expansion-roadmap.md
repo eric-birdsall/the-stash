@@ -1,0 +1,179 @@
+# Wreck & Relax · City expansion roadmap
+
+**Starting point** — V5.8, the briefcase reveal cutscene  
+**Current build** — V6.3, the metropolitan map (54 buildings, 12 neighborhoods)  
+**Status** — V5.9 through V6.3 are built, pass the automated checks and are committed locally in `work/pages`. They are **not pushed** to GitHub Pages yet. Chrome playtesting by the user is the remaining step.
+
+## Direction
+
+Keep the game playable from [the GitHub Pages link](https://eric-birdsall.github.io/wreck-and-relax/) in Chrome. Grow Downtown in stages by optimizing the existing engine, activating nearby buildings and streaming neighborhoods. Preserve destruction when the player leaves a district and returns during the same round.
+
+Find the Briefcase remains the flagship mode. Larger maps should give players more interesting places to search while keeping the case reachable within the time limit.
+
+## Downtown baseline
+
+The V5.8 game uses Three.js and Cannon-es. The existing Downtown test recorded these counts in Zen Mode.
+
+| Area | Breakable pieces |
+| --- | ---: |
+| Suburban House | 2,056 |
+| Industrial Warehouse | 643 |
+| Office Tower | 1,213 |
+| Apartment Complex | 998 |
+| Shopping Center | 508 |
+| Central Park | 48 |
+| **Total** | **5,466** |
+
+Search modes add 15 hiding objects for **5,481 total**. The house accounts for about 38% of the Zen count, so it is a useful first place to investigate.
+
+The engine already uses spatial indexing, instanced rendering, a budget of 280 live debris bodies, 1,400 small fragment slots and 4,096 persistent rubble slots. Track stationary pieces separately from moving bodies. A quiet street and a collapsing tower put very different demands on the same machine.
+
+## Milestones
+
+The multipliers refer to map **area** at roughly today's building density. The piece counts are planning estimates based on Zen Mode. Actual capacity depends on measurements in Chrome.
+
+| Release | Focus | Buildings | Estimated pieces |
+| --- | --- | ---: | ---: |
+| V5.8 | Current Downtown | 5 | 5,466 |
+| V5.9 | Measure and optimize the existing city | 5 | 5,466 |
+| V6.0 | Dynamic activation and streaming prototype | 5 | 5,466 |
+| V6.1 | Expand Downtown to 2× | 10 | 10,932 |
+| V6.2 | Add neighborhoods for 5× | 25 | 27,330 |
+| V6.3 | Build out a 10× metropolitan city | 50 | 54,660 |
+
+**Actual results**
+
+| Release | Buildings | Pieces (Zen) | Loaded at spawn | Render CPU per frame | Map load |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| V5.8 | 5 | 5,466 | 5,466 | — | — |
+| V5.9 | 5 | 5,466 | 5,466 | — | 44 ms |
+| V6.0 | 5 | 5,466 | 5,466 | — | — |
+| V6.1 | 10 | 11,025 | 11,025 | — | 148 ms |
+| V6.2 | 26 | 25,557 | 25,048 | 3.4 ms → 0.9 ms after detaching batched pieces | 266–437 ms |
+| V6.3 | 54 | 47,509 | about 27,000 | 0.5–1.0 ms | 420–620 ms |
+
+All browser numbers come from the built-in preview browser at 836×805, high quality. V5.9 and V6.0 ran the 32-second Downtown benchmark at 120 FPS. In V5.9 physics averaged 4.31 ms with a 175 ms worst frame. In V6.0 physics fell to 0.34 ms with a 25 ms worst frame and no slow frames, after the debris sleep fix. In V6.2 and V6.3 the preview pane throttled its own animation frames (about 4 frames per second even for an empty loop), so only the CPU timings above are valid. 
+**Chrome result, V6.3 (user, 21 December 2026)**
+
+The run was a 229-second Zen session in Downtown on an Apple M5 Pro (18 cores, 16 GB) in Chrome 158, at 1512×827 on high quality.
+
+| Measure | Result | Target |
+| --- | ---: | ---: |
+| Frame rate | 120 FPS (8.33 ms average) | at least 60 FPS ✅ |
+| 95th-percentile frame | 9.3 ms | 20 ms or less ✅ |
+| Worst frame | 50 ms, 1 slow frame in 7,809 | no stall over 100 ms ✅ |
+| Physics | 0.7 ms (95th percentile 1.8 ms) | — |
+| Render CPU | 1.33 ms | — |
+| Draw calls / triangles | 378 / 170k | — |
+| Debris | peak 180, 147 asleep, 0 moving at the end | cap 280 |
+| Loaded pieces / bodies | 19,963 / 2,695 | — |
+| Map load | 232 ms | — |
+| Districts | 4 active · 8 near · 14 exterior · 34 skyline | — |
+
+The run met every proposed target with a wide margin, so the targets stand as agreed.
+
+### V5.9 · Establish the performance baseline
+
+- [x] Start with the existing FPS display. Add a toggleable diagnostic view for frame time, slow frames, physics time, live and sleeping bodies, draw calls, visible triangles and map load time.
+- [x] Record the device, graphics quality, resolution and game version for each test. Compare the same routes and destruction events before and after changes.
+- [x] Profile full-map work during explosions, structural updates, projectile checks and rendering. Check how much time goes to distant shadows and the house's small structural pieces.
+- [x] Optimize the largest measured bottleneck first. Preserve breakable cover, collision accuracy, hiding spots and collapse behavior.
+- [x] Agree on a target frame rate and acceptable worst-case stalls from the Chrome results before adding more buildings.
+
+### V6.0 · Activate buildings and stream districts
+
+- [x] Give each district, building and destructible piece a stable ID. Save damage, removed pieces, opened doors, triggered utilities and settled rubble separately from rendered objects.
+- [x] Prototype one boundary between two existing districts. Start with the distance bands below. Use separate activation and deactivation thresholds to avoid repeated loading at a boundary.
+- [x] Preload along vehicle and projectile paths. Activate a distant target before impact. Keep active collapses, explosions and spreading fires running until safe to simplify.
+- [x] Load and release work in small batches. Restore changed buildings from their saved state and clear that state on a fresh round or rebuild.
+- [x] Keep the briefcase location and its cover valid across unloading, player handoffs, detector pulses and the timeout cutscene. Verify the hider's outline stays private.
+- [x] Test returning to a damaged district, firing across a boundary, driving quickly between districts and repeating the route to check for memory growth.
+
+| Starting distance | Proposed behavior |
+| --- | --- |
+| Under 30 m | Full interiors, collision and destruction physics |
+| 30–60 m | Simplified physics and rendering |
+| 60–120 m | Exterior rendering only |
+| Beyond 120 m | Low-detail skyline or unloaded districts |
+
+Treat these distances as tuning values. Keep nearby gameplay responsive even when a distant event temporarily needs full simulation.
+
+### V6.1 · Double Downtown
+
+- [x] Add roughly five buildings and connect them with roads and walkable routes.
+- [x] Expand world bounds, minimap, vehicle spawns, search placement and district labels together.
+- [ ] *(Built-in browser only so far)* Repeat the V5.9 benchmarks and confirm the new area meets the performance targets before expanding again.
+
+### V6.2 · Grow to five times the area
+
+- [x] Build distinct neighborhoods with recognizable landmarks and varied interiors.
+- [x] Prototype search zones. Tell the seeker which neighborhood contains the case while keeping the building and hiding spot secret.
+- [ ] *(User)* Playtest travel time, hiding limits, detector range and vehicle access in solo and local competition. Check that every eligible location is reachable.
+
+### V6.3 · Build the metropolitan map
+
+- [x] Reach roughly 50 buildings with a bounded number of fully simulated districts.
+- [x] Stress-test high-speed traversal, simultaneous collapses, long-range shots, chain reactions, repeated visits and full resets.
+- [x] Verify that a larger city still supports useful search zones, reliable scoring and a clear timeout reveal.
+
+### Decisions and notes from the build
+
+- **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.
+- **V5.9 bottlenecks found:**
+  - Debris never went to sleep in V5.8 (261 of 262 bodies were still awake after 15 s). Fixed with a rest detector and damping, plus a forced sleep after 6 s.
+  - Full-map scans in tools and blasts were replaced with nearby-cell lookups.
+  - Static scenery and decorations were batched, cutting draw objects from about 2,100 to about 600.
+  - A spatial-hash broadphase for debris made broadphase checks about twice as fast.
+- **Streaming bands:**
+  - Full physics under 30 m, render only without shadows from 30 to 60 m, and exterior only from 60 m to the far limit.
+  - The far limit is 120 m, cut to 100 m on the metropolitan map. Beyond it a district becomes a skyline block.
+  - There is an 8 m margin so districts don't flip back and forth at a band edge, and at most one district loads per frame.
+  - Busy districts (a collapse, fire, armed drum or attached charge) and the briefcase's district are never released.
+- **Haze:** fog is 0.0085 on the metropolitan map, up from 0.0075, to hide the earlier switch to skyline blocks.
+- **Search zones:**
+  - Solo and Hide & Seek name only the neighborhood.
+  - On the metropolitan map a solo search starts at the street corner that best covers the named neighborhood. The case is then within about 115 m, so 90 seconds stays fair.
+- **New building kit:**
+  - Framed towers on a 4 m column grid, homes, sheds, a plaza, a bank vault, a stadium, a station, and a construction site with scaffolding and a crane.
+  - Every building passes a check that nothing is left unsupported. Every framed building passes a check that it can be climbed.
+- **Stress results (Node harness, V6.3):**
+  - A full north–south pass at 60 m/s had a worst streaming tick of about 38 ms and kept at most 32k of 47.5k pieces loaded.
+  - Three towers collapsed at once: debris peaked at the 280 cap and was all asleep within 10 s.
+  - A rocket lobbed 130 m loaded and damaged its target.
+  - Four districts' drums chained cleanly.
+  - Five return visits showed no memory growth.
+  - A reset takes about 300 ms in Node.
+  - Timeout reveals work in the outer neighborhoods.
+- **Tests:** `cd work && sh suite63` runs every check, V5.8 through V6.3, in about a minute.
+
+## Neighborhood ideas
+
+Residential suburbs, a business district, industrial yards, shopping streets, a school campus, a hospital, a hotel and resort, a construction site, a train station, a sports stadium, a police station and a bank with underground vaults.
+
+## Repeatable playtest checklist
+
+Run each scenario on the same device and graphics settings. Record typical FPS, 95th-percentile frame time, largest stall, peak live debris and any visible or gameplay issues.
+
+| Scenario | What to check |
+| --- | --- |
+| Spawn, idle and walk through Downtown | Load time and steady rendering cost |
+| Drive across the city and return | Streaming stalls, missing collisions and persistent damage |
+| Destroy ground-floor office supports | Collapse time, debris limits and slow frames |
+| Trigger barrels and fire across a boundary | Chained damage and utility state |
+| Fire a rocket at a distant building | Activation before impact and correct damage on return |
+| Hide, hand off, scan and recover or time out | Case placement, privacy, detector, scoring and reveal |
+| Repeat demolition and rebuild | Memory growth, stale state and reset time |
+
+## Options to revisit if profiling justifies them
+
+Benchmark Web Workers for expensive simulation work and compare Rapier or Jolt with Cannon-es using the same scenarios. Consider a standalone engine such as Godot, Unity or Unreal only if browser delivery becomes a demonstrated constraint.
+
+## Resume here
+
+1. V6.3 is built (`outputs/Zen.html`, `work/pages/index.html`) and committed locally in `work/pages`, with one commit per milestone (V5.9 to V6.3). Push when the user approves.
+2. Chrome on V6.3 meets the targets on an M5 Pro (see above). Still to do: run the full playtest checklist and record a result from a lower-end device or the Balanced setting. Use Diagnostics (backquote key) and **Benchmark · Downtown**, then **Copy report** to record results here.
+3. If Chrome misses the proposed targets, try these first:
+   - Lower `bands.far` or `bands.near` in `work/game.js`.
+   - Hide interior pieces in the near band as well.
+   - Profile `cityTick` load stalls; a district currently loads in up to about 40 ms in one frame.
+4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63` and `page58`, `page62`, `page63`. Run all checks with `cd work && sh suite63`, and build with `cd work && sh build`.
