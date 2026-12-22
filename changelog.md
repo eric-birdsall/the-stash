@@ -1,5 +1,12 @@
 # Wreck & Relax
 
+## 6.5 · December 22, 2026
+- Every level is now part of the city. The map menu lists Downtown and each of its 21 neighborhoods, from City Center and Old Town to the Airport, Harbor and Uptown.
+- A neighborhood level fences in that neighborhood's blocks with a row of striped barriers. Any neighboring blocks inside the fence come along. The rest of the city stays on the skyline.
+- You start at the neighborhood's corner with the vehicles parked beside you. Find the Briefcase always hides the case in the neighborhood itself, and each level keeps its own best time.
+- The Suburban House, Warehouse, Office Tower, Apartment Complex and Shopping Center maps have been retired. The same buildings now stand in City Center and Market Streets.
+- Map cards show a plan drawing right away, then a 3D view of each neighborhood that the game remembers after the first visit. Press 1–9 in the map menu to jump to the first nine.
+
 ## 6.4 · December 22, 2026
 - Downtown has doubled again, to 109 buildings in 21 neighborhoods. Uptown has the city's tallest towers, up to 14 storeys. An airport has hangars, a terminal, a control tower and a parked airliner.
 - Old Town has brick terraces, a town hall and a square. The Harbor has stacked shipping containers, a gantry crane and a fish market.

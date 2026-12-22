@@ -1,8 +1,8 @@
 # Wreck & Relax · City expansion roadmap
 
 **Starting point** — V5.8, the briefcase reveal cutscene  
-**Current build** — V6.4, 109 buildings in 21 neighborhoods  
-**Status** — V5.9 to V6.3 are live on GitHub Pages. V6.3 met every performance target in Chrome. V6.4 is built, passes the automated checks and is committed locally, but is not pushed yet. It needs a Chrome benchmark.
+**Current build** — V6.5: 109 buildings in 21 neighborhoods, each also playable as its own fenced level  
+**Status** — V6.4 is live on GitHub Pages. V6.5 is built and committed locally, but not pushed yet. V6.3 met every performance target in Chrome. V6.4 and V6.5 still need a Chrome benchmark.
 
 ## Direction
 
@@ -73,6 +73,32 @@ The run was a 229-second Zen session in Downtown on an Apple M5 Pro (18 cores, 1
 | Districts | 4 active · 8 near · 14 exterior · 34 skyline | — |
 
 The run met every proposed target with a wide margin, so the targets stand as agreed.
+
+**Chrome result, V6.3 Find the Briefcase with heavy demolition (user, 22 December 2026)**
+
+The run was 276 seconds on the same device and settings as above. It reported version 6.3 because the browser served a cached copy after the V6.4 push.
+
+| Measure | Result | Target |
+| --- | ---: | ---: |
+| Frame rate | 119.6 FPS (8.36 ms average) | at least 60 FPS ✅ |
+| 95th-percentile frame | 9.3 ms | 20 ms or less ✅ |
+| Worst frame | 117.5 ms, 2 slow frames in 5,966 | no stall over 100 ms ❌ (one stall) |
+| Physics | 2.19 ms (95th percentile 6.2 ms) | — |
+| Render CPU | 2.27 ms | — |
+| Draw calls / triangles | 970 / 270k | — |
+| Debris | peaked at the 280 cap; 28 moving and 64 asleep when the report was copied | cap 280 |
+| Loaded pieces / bodies | 30,406 / 3,963 | — |
+| Map load | 402 ms | — |
+| Districts | 6 active · 10 near · 22 exterior · 22 skyline · case pinned | — |
+
+Typical frames stayed fast even at the debris cap. The one stall over 100 ms needs a cause. Likely candidates:
+- A synchronous district build when a rocket or charge crosses into an unloaded block (`prepareAlong`, which still builds the whole district at once in V6.4).
+- A large collapse reaching the debris cap.
+- Garbage collection.
+
+Next steps:
+- Repeat the run on V6.4.
+- If the stall remains, make `prepareAlong` finish an in-progress build job, and spread collapse work over frames.
 
 ### V5.9 · Establish the performance baseline
 
@@ -147,6 +173,14 @@ Per-frame cost depends on the area around the player, not the size of the map. T
 - **Tests:** `cd work && sh suite64` runs every check in about a minute.
 
 Beyond about 30× the original area, revisit the Web Worker and physics engine options below before growing further.
+
+### V6.5 · Neighborhood levels (user request)
+
+- [x] The five standalone maps are replaced by 21 neighborhood levels plus Downtown, all built from the city. A level fences in the rectangle around its neighborhood's blocks. Neighbors inside that rectangle play under their own names; the rest of the city is skyline beyond striped barriers.
+- [x] The case is always hidden in the level's own neighborhood. Spawn and vehicles sit at the neighborhood corner, nudged inside narrow fences. Each level keeps its own best time.
+- [x] Map cards draw a plan sketch at once, then render a 3D view per level in the background and cache it in localStorage (about 0.8 MB).
+- Note: the old map code (`mapId` 0–4) stays in `game.js` because many older tests use it, but it is no longer in the menu. Remove it with those tests when convenient.
+- Tests: `cases65` loads every level and checks its fence, totals, backdrop, vehicle parking and search placement. Run all checks with `cd work && sh suite65`.
 
 ### Decisions and notes from the build
 
