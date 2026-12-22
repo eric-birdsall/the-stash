@@ -1,5 +1,13 @@
 # Wreck & Relax
 
+## 6.9 · December 22, 2026
+- Fewer long frames during big demolitions:
+  - A big collapse now lets at most 24 pieces start falling each frame, instead of all of them at once.
+  - After a slow physics step, the next frame takes one physics step instead of trying to catch up with three. Debris moves slightly slower for a moment instead of the game freezing.
+  - Loading buildings now pauses on frames when physics is already heavy, for up to four frames in a row.
+  - Buildings stream into the city about twice as fast, because their pieces now leave the scene in one pass instead of one at a time.
+- Diagnostics and the copied report now show what the worst frame was spent on: physics, streaming, render, or browser and idle time, plus how much debris there was and how many pieces fell that frame.
+
 ## 6.8 · December 22, 2026
 - Kids Mode has moved to Mini Games, where it's now called [Tumble Town](https://eric-birdsall.github.io/mini-games/?game=tumbletown). The Kids Mode link is gone from the menu, and the old Kids Mode address forwards there.
 

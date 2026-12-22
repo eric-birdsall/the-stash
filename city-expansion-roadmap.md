@@ -189,6 +189,26 @@ Beyond about 30× the original area, revisit the Web Worker and physics engine o
 - [x] Clicking drops a pin, which is clamped to the level. A red beam marks it in the world, the minimap shows its distance, and an arrow on the minimap's edge points to it when it is out of view. Pins clear when the level changes.
 - Tests: `cases66`. Run all checks with `cd work && sh suite66`.
 
+### V6.9 · Long-frame fixes (user request)
+
+Chrome on V6.3 had one 117.5 ms frame during a heavy Find the Briefcase round. Timing collapses of the three biggest towers in the harness found:
+
+- Rockets reach only about 58 m and districts unload past 100 m, so rush-loading an unloaded district on impact is rare in practice.
+- Switching a frozen district's physics back on costs under 2 ms.
+- The first physics step after a big collapse costs up to about 24 ms. Of that, about 16 ms is Cannon's box-against-box contact generation and about 8 ms is the solver. A slow frame then made the next one run up to three substeps.
+- Placing a finished building cost 6–10 ms in one frame, mostly `S.remove` searching the scene's child list for each of 2,000 pieces.
+
+Changes:
+
+- [x] `removeMany` removes pieces from the scene in one pass, used by batching and `discard`. Placing a building now has a median of about 2.5 ms.
+- [x] Collapses release at most `dropCap` (24) pieces per frame.
+- [x] After a physics step over 7 ms, the next step takes one substep instead of up to three.
+- [x] `cityTick` skips building work after a frame with more than 8 ms of physics, for at most four frames in a row.
+- [x] The diagnostics report has `worstFrame`: physics, streaming, render and browser + idle time, debris count and pieces dropped that frame.
+- Harness, worst frames after knocking out a big tower's ground floor: the second-worst frames fell from 22–24 ms to 16–18 ms. The first frame after the knockout is still about 24 ms because of Cannon's contact generation.
+- Tests: `cases68`. Run all checks with `cd work && sh suite68`.
+- Next: have the user run a heavy demolition in Chrome and paste the report. `worstFrame` shows whether the worst frame was physics, streaming, render or the browser itself (for example garbage collection).
+
 ### Decisions and notes from the build
 
 - **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.
@@ -243,10 +263,10 @@ Benchmark Web Workers for expensive simulation work and compare Rapier or Jolt w
 
 ## Resume here
 
-1. V6.4 is built (`outputs/Zen.html`, `work/pages/index.html`) and committed locally in `work/pages`. Push when the user approves, then have the user run **Benchmark · Downtown** in Chrome and paste the **Copy report** output here.
+1. V6.9 is built (`outputs/Zen.html`, `work/pages/index.html`). Have the user run **Benchmark · Downtown** and a heavy demolition round in Chrome, then paste the **Copy report** output here, including `worstFrame`.
 2. Chrome on V6.3 meets the targets on an M5 Pro (see above). Still to do: run the full playtest checklist and record a result from a lower-end device or the Balanced setting. Use Diagnostics (backquote key) and **Benchmark · Downtown**, then **Copy report** to record results here.
 3. If Chrome misses the proposed targets, try these first:
    - Lower `bands.far` or `bands.near` in `work/game.js`.
    - Hide interior pieces in the near band as well.
-   - Profile `cityTick` load stalls; a district currently loads in up to about 40 ms in one frame.
-4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite64`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts`.
+   - If `worstFrame` points at physics, look at cheaper box contacts or fewer solver iterations for debris.
+4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite68`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts`.
