@@ -224,6 +224,17 @@ The House, Warehouse, Office, Apartments and Mall maps have been unreachable sin
 - Tests now live in `work/tests/` and run with `cd work && sh suite70` (about 75 s, down from about 5 min). Run a single test with `sh one tests/<file>`. The old tests and suites are archived in `work/old-tests/`.
 - `game.js` went from 4,498 to 4,422 lines.
 
+### V7.0 · Menu pictures ship with the game (user request)
+
+On a first visit (or after any version change) the menu rendered all 22 level cards in 3D, one every 120 ms, each with a full map rebuild, so the menu stuttered for about 15 seconds.
+
+- [x] The pictures are made ahead of time and shipped as `pages/thumbs/<card>.jpg` (22 files, about 720 KB). The menu shows a plan sketch for a moment, then the shipped picture.
+- [x] A card whose picture is missing (for example `outputs/Zen.html` opened from disk) falls back to the old behavior: the plan sketch, then a live render cached in the browser.
+- [x] `?render-thumbs` skips the shipped pictures and renders every card live.
+- [x] `cd work && sh thumbs` builds the game and regenerates the pictures in Chrome (about 4 s). **Rerun it after changing any building or level, along with `sh counts`.**
+- Checked in the preview browser: a first visit loads all 22 pictures and renders none live; with one picture removed, only that card is rendered.
+- The test harness (`work/check.py`) now seeds `Math.random`, so every run of `sh suite70` is identical. Unseeded, the tests moved onto City Center failed about one run in two (a gravity-gun grab and a district release check), because random hiding spots and debris landed differently each time.
+
 ### Decisions and notes from the build
 
 - **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.
@@ -284,4 +295,4 @@ Benchmark Web Workers for expensive simulation work and compare Rapier or Jolt w
    - Lower `bands.far` or `bands.near` in `work/game.js`.
    - Hide interior pieces in the near band as well.
    - If `worstFrame` points at physics, look at cheaper box contacts or fewer solver iterations for debris.
-4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite70`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts`.
+4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite70`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts` and the menu pictures with `cd work && sh thumbs`.

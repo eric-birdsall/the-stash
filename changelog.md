@@ -1,5 +1,9 @@
 # Wreck & Relax
 
+## 7.0 · December 22, 2026
+- The level menu no longer stutters on your first visit. Its pictures now come ready-made with the game instead of being drawn one by one while the menu is open.
+- Behind the scenes: the code for the old House, Warehouse, Office, Apartments and Mall maps is gone. Those buildings still stand in City Center.
+
 ## 6.9 · December 22, 2026
 - Fewer long frames during big demolitions:
   - A big collapse now lets at most 24 pieces start falling each frame, instead of all of them at once.
