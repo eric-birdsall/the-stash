@@ -1,5 +1,9 @@
 # The Stash
 
+## 7.7 · December 22, 2026
+- In Downtown searches, everything outside the circle now turns grey, so you can see at a glance which buildings are still in play.
+- The compass no longer shows a round marker for the circle. The gold band still shows its direction.
+
 ## 7.6 · December 22, 2026
 - A compass now runs along the top of the screen in every mode.
 - In Downtown searches it shows where the current circle is. A gold ring marks its middle, and a gold band shows how wide it looks from where you are. If the circle is behind you, an arrow shows which way to turn.

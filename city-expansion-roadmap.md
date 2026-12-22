@@ -283,6 +283,11 @@ Find the Briefcase became the main mode, so the game is now **The Stash**.
 - [x] `compassFrame` draws half the horizon in the top HUD, in every mode; north is up on the maps. In circle rounds a ring marks the circle's middle, a band its width, and an edge arrow the shorter turn when it is behind. The full band means you are inside.
 - [x] It follows the view, also while driving. New test `work/tests/compass76`.
 
+### V7.7 · Grey outside the circle (user request)
+
+- [x] A tint added to the shared fog shader greys everything beyond the circle; `ringZone` holds the circle and strength, and `ringFrame` updates it. Off in every other mode. Materials with `fog:false` and the sky keep their color.
+- [x] Removed the round marker from the compass; the gold band and edge arrow stay.
+
 ### Decisions and notes from the build
 
 - **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.
