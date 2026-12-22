@@ -207,7 +207,9 @@ Changes:
 - [x] The diagnostics report has `worstFrame`: physics, streaming, render and browser + idle time, debris count and pieces dropped that frame.
 - Harness, worst frames after knocking out a big tower's ground floor: the second-worst frames fell from 22–24 ms to 16–18 ms. The first frame after the knockout is still about 24 ms because of Cannon's contact generation.
 - Tests: `cases68`. Run all checks with `cd work && sh suite68`.
-- Next: have the user run a heavy demolition in Chrome and paste the report. `worstFrame` shows whether the worst frame was physics, streaming, render or the browser itself (for example garbage collection).
+- **Chrome result (M5 Pro, high, Find the Briefcase, a neighborhood level, 66.5 s):** 120 FPS, p95 9.2 ms, worst 33.3 ms, 0 slow frames, physics 1.14 ms (p95 1.6), debris at the 280 cap. `worstFrame`: physics 7.7 · streaming 0.1 · render 1.5 · browser + idle 24.0 · 11 debris · 0 dropped. The worst frame was mostly time outside the game's own work, most likely garbage collection or the browser compositing. All three targets met; the 117.5 ms stall did not recur.
+- [x] The report's `map` field named every neighborhood level "Downtown". It now gives the neighborhood's name.
+- **Chrome result, whole Downtown map (same session continued, 415.5 s, 21,371 frames):** 120 FPS, p95 9.3 ms, worst 33.3 ms, 0 slow frames, physics 0.91 ms (p95 2.1), render 1.91 ms, 880 draw calls, 16,096 pieces loaded, 26 of 120 districts loaded, debris peaked at the 280 cap. The `worstFrame` breakdown was identical to the neighborhood run, so the worst frame came from earlier in the session and nothing on the full map was slower. Targets met on both.
 
 ### Decisions and notes from the build
 
@@ -263,7 +265,7 @@ Benchmark Web Workers for expensive simulation work and compare Rapier or Jolt w
 
 ## Resume here
 
-1. V6.9 is built (`outputs/Zen.html`, `work/pages/index.html`). Have the user run **Benchmark · Downtown** and a heavy demolition round in Chrome, then paste the **Copy report** output here, including `worstFrame`.
+1. V6.9 is pushed and meets the targets in a heavy Find the Briefcase round on a neighborhood level (worst frame 33.3 ms, mostly browser time). It also meets them on the whole Downtown map. Still to record: a lower-end device or the Balanced setting.
 2. Chrome on V6.3 meets the targets on an M5 Pro (see above). Still to do: run the full playtest checklist and record a result from a lower-end device or the Balanced setting. Use Diagnostics (backquote key) and **Benchmark · Downtown**, then **Copy report** to record results here.
 3. If Chrome misses the proposed targets, try these first:
    - Lower `bands.far` or `bands.near` in `work/game.js`.

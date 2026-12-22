@@ -7,6 +7,7 @@
   - Loading buildings now pauses on frames when physics is already heavy, for up to four frames in a row.
   - Buildings stream into the city about twice as fast, because their pieces now leave the scene in one pass instead of one at a time.
 - Diagnostics and the copied report now show what the worst frame was spent on: physics, streaming, render, or browser and idle time, plus how much debris there was and how many pieces fell that frame.
+- The copied report now names the neighborhood you're playing. Before, every neighborhood level was reported as "Downtown".
 
 ## 6.8 · December 22, 2026
 - Kids Mode has moved to Mini Games, where it's now called [Tumble Town](https://eric-birdsall.github.io/mini-games/?game=tumbletown). The Kids Mode link is gone from the menu, and the old Kids Mode address forwards there.
