@@ -256,6 +256,14 @@ Find the Briefcase became the main mode, so the game is now **The Stash**.
 - [x] Goals are off in searches, Hide & Seek, the benchmark, while menu pictures render, and while a building is generated (its builder temporarily swaps in its own pieces and total).
 - [x] New test `work/tests/zen72`; the full suite is now `cd work && sh suite72`.
 
+### V7.3 · Settings-first menu (user request)
+
+- [x] The menu is a list of settings rows: map, then (by mode) players, difficulty, vehicles, match rules, loadout or goals. The start button stays in view while the page scrolls.
+- [x] The 22 map cards moved into the `mapPicker` dialog, with Downtown as a full-width card first. A card only sets `areaChoice`; `choose(areaChoice)` runs from the start button or Enter. The default is still the last map played (`wreck-level`), or Downtown.
+- [x] The 1–9 shortcuts that started a map are gone, and "Maps · M" is now "Menu · M".
+- [x] `restartNote` warns when changed settings will end the current search or match.
+- [x] Checked in the preview browser in all three modes at 1024×768, 1280×620 and 800×700. The menu isn't part of the test harness, so check it by hand after changing it.
+
 ### Decisions and notes from the build
 
 - **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.

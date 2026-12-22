@@ -1,5 +1,13 @@
 # The Stash
 
+## 7.3 · December 22, 2026
+- The main menu is now all about settings: map, difficulty and loadout sit together, and one big button starts the game.
+- The map is one of those settings. Click it to see all 22 maps, with the whole city first. Picking a map no longer starts a game, so you can still change your other settings.
+- Hide & Seek fits on one screen on most computers. Who hides first, wins needed, times and stash durability are tucked into a Match rules row.
+- Zen Mode lists the chosen map's three goals and the stars you've earned.
+- If you change settings in the middle of a search or match, the menu tells you it will start a new one.
+- The number keys no longer start a map from the menu.
+
 ## 7.2 · December 22, 2026
 - Zen Mode now has goals. Every level has three, each worth a star:
   - **Wreck a share of the level:** 15% of a neighborhood, or 2% of the whole city in Downtown.
