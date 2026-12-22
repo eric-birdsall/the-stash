@@ -1,5 +1,9 @@
 # The Stash
 
+## 7.6 · December 22, 2026
+- A compass now runs along the top of the screen in every mode.
+- In Downtown searches it shows where the current circle is. A gold ring marks its middle, and a gold band shows how wide it looks from where you are. If the circle is behind you, an arrow shows which way to turn.
+
 ## 7.5 · December 22, 2026
 - Find the Stash in Downtown now has a shrinking circle. The stash is always somewhere inside it, but rarely in the middle.
 - The circle starts at 120 m and closes to 50 m, 30 m and finally 15 m. It shows on the minimap, on the Tab map and as a glowing wall in the city. The timer counts down to the next shrink.

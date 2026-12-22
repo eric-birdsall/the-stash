@@ -278,6 +278,11 @@ Find the Briefcase became the main mode, so the game is now **The Stash**.
 - [x] `sh suite75` runs every test in two parallel halves (about 30 s); add a new test file to one of its lists.
 - [ ] Tune times and sizes after playtesting. Possible next step: an optional circle rule for Hide & Seek.
 
+### V7.6 · Compass (user request)
+
+- [x] `compassFrame` draws half the horizon in the top HUD, in every mode; north is up on the maps. In circle rounds a ring marks the circle's middle, a band its width, and an edge arrow the shorter turn when it is behind. The full band means you are inside.
+- [x] It follows the view, also while driving. New test `work/tests/compass76`.
+
 ### Decisions and notes from the build
 
 - **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.
