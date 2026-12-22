@@ -1,5 +1,12 @@
 # The Stash
 
+## 7.5 · December 22, 2026
+- Find the Stash in Downtown now has a shrinking circle. The stash is always somewhere inside it, but rarely in the middle.
+- The circle starts at 120 m and closes to 50 m, 30 m and finally 15 m. It shows on the minimap, on the Tab map and as a glowing wall in the city. The timer counts down to the next shrink.
+- Downtown rounds last 2½ minutes, and you start 80 to 120 m from the stash instead of in its neighborhood.
+- Difficulty changes the circle: Easy shrinks sooner, Hard stops at 30 m and Extreme stops at 50 m.
+- Downtown has fresh best times, because the new rounds are so different. Neighborhood maps, Hide & Seek and Zen Mode play as before.
+
 ## 7.4 · December 22, 2026
 - Fixed: on most maps you couldn't get out of a vehicle once you were in it. E now works on every map.
 - "Press E to enter" now appears only when you're next to a vehicle. The message about yellow dots that never went away is gone.

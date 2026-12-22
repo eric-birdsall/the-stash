@@ -269,6 +269,15 @@ Find the Briefcase became the main mode, so the game is now **The Stash**.
 - [x] The always-on "Yellow dots" hint is gone; "Press E to enter" shows only within reach of a vehicle.
 - [x] Leaving a vehicle still checked the old City Center bounds, so E did nothing on 19 of 22 maps. It now uses `cityBox`. New test `work/tests/cars74` enters and leaves every vehicle on every map; the full suite is now `cd work && sh suite74`.
 
+### V7.5 · Shrinking circle in Downtown (user request)
+
+- [x] Solo Downtown searches last 2:30 (`ringLimit`) and start at a street corner 80–120 m from the stash. The neighborhood is no longer named. Neighborhood levels keep the 90-second rules.
+- [x] Circles are 120, 50, 30 and 15 m at 0, 30, 70 and 110 s (`ringSizes`, `ringTimes`). Easy is 10 s sooner per shrink, Hard stops at 30 m, Extreme at 50 m. In 40 sampled searches those radii touched about 30, 8, 4 and 1 buildings.
+- [x] `makeRings` builds from the smallest circle outwards, so each lies inside the one before and the center gives nothing away.
+- [x] Best times use a new key, `stash-circle-v1`; the old Downtown record stays stored but unused.
+- [x] `sh suite75` runs every test in two parallel halves (about 30 s); add a new test file to one of its lists.
+- [ ] Tune times and sizes after playtesting. Possible next step: an optional circle rule for Hide & Seek.
+
 ### Decisions and notes from the build
 
 - **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.
@@ -329,4 +338,4 @@ Benchmark Web Workers for expensive simulation work and compare Rapier or Jolt w
    - Lower `bands.far` or `bands.near` in `work/game.js`.
    - Hide interior pieces in the near band as well.
    - If `worstFrame` points at physics, look at cheaper box contacts or fewer solver iterations for debris.
-4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite74`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts` and the menu pictures with `cd work && sh thumbs`.
+4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite75`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts` and the menu pictures with `cd work && sh thumbs`.
