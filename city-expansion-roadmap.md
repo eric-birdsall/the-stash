@@ -1,8 +1,8 @@
 # Wreck & Relax · City expansion roadmap
 
 **Starting point** — V5.8, the briefcase reveal cutscene  
-**Current build** — V6.3, the metropolitan map (54 buildings, 12 neighborhoods)  
-**Status** — V5.9 through V6.3 are built, pass the automated checks and are committed locally in `work/pages`. They are **not pushed** to GitHub Pages yet. Chrome playtesting by the user is the remaining step.
+**Current build** — V6.4, 109 buildings in 21 neighborhoods  
+**Status** — V5.9 to V6.3 are live on GitHub Pages. V6.3 met every performance target in Chrome. V6.4 is built, passes the automated checks and is committed locally, but is not pushed yet. It needs a Chrome benchmark.
 
 ## Direction
 
@@ -52,6 +52,7 @@ The multipliers refer to map **area** at roughly today's building density. The p
 | V6.1 | 10 | 11,025 | 11,025 | — | 148 ms |
 | V6.2 | 26 | 25,557 | 25,048 | 3.4 ms → 0.9 ms after detaching batched pieces | 266–437 ms |
 | V6.3 | 54 | 47,509 | about 27,000 | 0.5–1.0 ms | 420–620 ms |
+| V6.4 | 109 | 88,060 | 15,000–37,000 while streaming | not yet measured | about 90 ms in Node (Chrome to measure) |
 
 All browser numbers come from the built-in preview browser at 836×805, high quality. V5.9 and V6.0 ran the 32-second Downtown benchmark at 120 FPS. In V5.9 physics averaged 4.31 ms with a 175 ms worst frame. In V6.0 physics fell to 0.34 ms with a 25 ms worst frame and no slow frames, after the debris sleep fix. In V6.2 and V6.3 the preview pane throttled its own animation frames (about 4 frames per second even for an empty loop), so only the CPU timings above are valid. 
 **Chrome result, V6.3 (user, 21 December 2026)**
@@ -121,13 +122,29 @@ Treat these distances as tuning values. Keep nearby gameplay responsive even whe
 
 Per-frame cost depends on the area around the player, not the size of the map. The Chrome run on V6.3 had about 20,000 of 47,500 pieces loaded and 4 districts fully simulated, and used under a fifth of the frame budget. Each item below fixes something that still grows with the whole map. Do them before adding buildings.
 
-- [ ] **Precompute piece counts.** Right now `survey()` builds every district once at map load just to count its pieces for the wrecked percentage. Store the count for each district and challenge setting ahead of time. Keep a check in the tests that the stored counts still match the generators. Goal: map load stays under 300 ms however large the map gets.
-- [ ] **Spread district loading over frames.** One district takes up to about 40 ms to build, all within one frame (this was the 50 ms worst frame in Chrome). Split `generate` and `loadDistrict` into chunks with a per-frame time budget. Look further ahead in the direction of travel when driving. Goal: no streaming frame over 20 ms at vehicle top speed.
-- [ ] **Make the minimap zoom.** Center a zoomed view on the player, showing nearby building names and the case's neighborhood outline in search modes. Keep the whole-city view for the map screen or a toggle.
-- [ ] **Scale the rubble limit.** Make the 4,096 persistent rubble slots per neighborhood or per district, or remove the oldest piles only when they are far away. Long demolition sessions on a big map should not delete rubble the player can see.
-- [ ] **Tune search and travel.** Recheck search start points, Hide & Seek hiding limits, detector range and where vehicles park. Consider vehicle spawns at neighborhood edges so crossing the map stays quick.
-- [ ] **Grow the map.** Add rows and columns to `stageGrid` (cityStage 4) and fill them from the building kit: about 100–150 buildings in 18–24 neighborhoods. Ideas: an airport apron with hangars, a harbor with cranes and containers, an old town of narrow brick terraces, a power plant, a mall district and a hilltop suburb.
+- [x] **Precompute piece counts.** Right now `survey()` builds every district once at map load just to count its pieces for the wrecked percentage. Store the count for each district and challenge setting ahead of time. Keep a check in the tests that the stored counts still match the generators. Goal: map load stays under 300 ms however large the map gets.
+- [x] **Spread district loading over frames.** One district takes up to about 40 ms to build, all within one frame (this was the 50 ms worst frame in Chrome). Split `generate` and `loadDistrict` into chunks with a per-frame time budget. Look further ahead in the direction of travel when driving. Goal: no streaming frame over 20 ms at vehicle top speed.
+- [x] **Make the minimap zoom.** Center a zoomed view on the player, showing nearby building names and the case's neighborhood outline in search modes. Keep the whole-city view for the map screen or a toggle.
+- [x] **Scale the rubble limit.** Make the 4,096 persistent rubble slots per neighborhood or per district, or remove the oldest piles only when they are far away. Long demolition sessions on a big map should not delete rubble the player can see.
+- [x] **Tune search and travel.** Recheck search start points, Hide & Seek hiding limits, detector range and where vehicles park. Consider vehicle spawns at neighborhood edges so crossing the map stays quick.
+- [x] **Grow the map.** Add rows and columns to `stageGrid` (cityStage 4) and fill them from the building kit: about 100–150 buildings in 18–24 neighborhoods. Ideas: an airport apron with hangars, a harbor with cranes and containers, an old town of narrow brick terraces, a power plant, a mall district and a hilltop suburb.
 - [ ] **Benchmark against the same targets.** Run the Chrome benchmark and the stress tests again: 60 FPS, 95th percentile at or under 20 ms, no stall over 100 ms outside a load. Also record a run on the Balanced setting or a lower-end device.
+
+**V6.4 results (Node harness)**
+
+- **Piece counts:** they now come from `work/city-counts.json`. Regenerate it with `cd work && sh counts` after changing any building. The `cases64a` test fails if the file is out of date.
+- **Map load:** about 90 ms. The map start now builds only districts within 60 m; the rest stream in.
+- **Spread-out builds:**
+  - A build job adds one storey, one home, or one layer of the house per step, with a budget of 5 ms per frame.
+  - The support pass now buckets pieces by height, which cut it from about 17 ms to under 1 ms.
+  - Across a full north–south pass, 95% of streaming ticks took 6 ms or less, the worst was 17 ms, and none exceeded 20 ms.
+- **Peak memory:** at most about 37,000 of 88,000 pieces were loaded at once.
+- **Minimap:** the zoomed view is the default on big maps, and N toggles it. It shows building names, the neighborhood you are in, and a gold outline around the case's neighborhood during a search.
+- **Rubble:** 8,192 slots. When they are full, the heap farthest from the player (beyond 60 m) is cleared first.
+- **Search starts:**
+  - Solo searches and the Hide & Seek seeker start at the corner that covers the clued neighborhood, with vehicles parked there.
+  - The hider's placement rule blocks the spots where those vehicles will park.
+- **Tests:** `cd work && sh suite64` runs every check in about a minute.
 
 Beyond about 30× the original area, revisit the Web Worker and physics engine options below before growing further.
 
@@ -185,10 +202,10 @@ Benchmark Web Workers for expensive simulation work and compare Rapier or Jolt w
 
 ## Resume here
 
-1. V6.3 is built (`outputs/Zen.html`, `work/pages/index.html`) and committed locally in `work/pages`, with one commit per milestone (V5.9 to V6.3). Push when the user approves.
+1. V6.4 is built (`outputs/Zen.html`, `work/pages/index.html`) and committed locally in `work/pages`. Push when the user approves, then have the user run **Benchmark · Downtown** in Chrome and paste the **Copy report** output here.
 2. Chrome on V6.3 meets the targets on an M5 Pro (see above). Still to do: run the full playtest checklist and record a result from a lower-end device or the Balanced setting. Use Diagnostics (backquote key) and **Benchmark · Downtown**, then **Copy report** to record results here.
 3. If Chrome misses the proposed targets, try these first:
    - Lower `bands.far` or `bands.near` in `work/game.js`.
    - Hide interior pieces in the near band as well.
    - Profile `cityTick` load stalls; a district currently loads in up to about 40 ms in one frame.
-4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63` and `page58`, `page62`, `page63`. Run all checks with `cd work && sh suite63`, and build with `cd work && sh build`.
+4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite64`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts`.

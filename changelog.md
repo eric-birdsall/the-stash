@@ -1,5 +1,14 @@
 # Wreck & Relax
 
+## 6.4 · December 22, 2026
+- Downtown has doubled again, to 109 buildings in 21 neighborhoods. Uptown has the city's tallest towers, up to 14 storeys. An airport has hangars, a terminal, a control tower and a parked airliner.
+- Old Town has brick terraces, a town hall and a square. The Harbor has stacked shipping containers, a gantry crane and a fish market.
+- Power Works has a power plant with two chimneys. Gateway has a mall, a cineplex and a four-level parking deck full of cars. Ridgeview, Eastwood and the Fairgrounds add homes, barns and schools.
+- The minimap now zooms in and follows you, with building names. Press N to switch to the whole city. During a search, the case's neighborhood has a gold outline.
+- Buildings stream in a storey at a time, so arriving in a new area no longer causes a stutter. Downtown also opens faster, and the rest of the city fills in as you look around.
+- Rubble holds twice as many stones. When it is full, the piles farthest from you are cleared first, so rubble you can see stays put.
+- In Find the Briefcase and Hide & Seek on Downtown, the vehicles now park beside you at the neighborhood's corner. The seeker also starts there, and the timer shows the neighborhood.
+
 ## 6.3 · December 21, 2026
 - Downtown is now a metropolitan map, ten times its original size, with 54 buildings across 12 neighborhoods.
 - Northgate has the City Stadium, with stands, floodlights and a scoreboard, plus a fire station, a library, apartments and Pine Court.
