@@ -1,5 +1,12 @@
 # Wreck & Relax
 
+## 6.7 · December 22, 2026
+- Kids Mode's three buildings are now much bigger places, with about three times as many blocks spread over about six times the ground:
+  - **Ice kingdom:** a walled courtyard with six crystal-topped towers, an arched gate, a two-tier keep with a spire, and two little ice houses.
+  - **Candy village:** three gingerbread houses, a striped candy tower, lollipop trees and a candy-cane fence with an arched gate.
+  - **Space port:** a launch pad with a big rocket, two smaller rockets, gantry towers, fuel tanks, a control room with a radar dish and a stack of crates.
+- The camera zooms out to fit, and the bouncy ball, squeaky hammer and mini tornado are bigger so each tap still knocks down plenty.
+
 ## 6.6 · December 22, 2026
 - The minimap now follows you at about one block across, with streets, building outlines and names. Press N to switch to a neighborhood-wide view.
 - Press Tab for the big map. Drag or use WASD to move around, scroll or use +/− to zoom, and press C to centre on yourself. Zoomed out it shows neighborhood names, zoomed in it shows every building.
