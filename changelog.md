@@ -1,5 +1,14 @@
 # The Stash
 
+## 7.2 · December 22, 2026
+- Zen Mode now has goals. Every level has three, each worth a star:
+  - **Wreck a share of the level:** 15% of a neighborhood, or 2% of the whole city in Downtown.
+  - **Wreck its landmark:** 30% of the level's biggest building, such as Town Hall in Old Town. Downtown's landmark is Crown Tower in Uptown.
+  - **Speed:** wreck 5% of a neighborhood (0.5% of the city) within any 60 seconds.
+- The goals and your progress show under "% wrecked" in the top-right corner. A gold banner pops up as you finish each one.
+- Finish all three and a star screen lets you keep wrecking, jump to the next level or open the maps.
+- Stars are saved for each level and shown on the level cards in Zen Mode. Press R to rebuild a level and try again; earned stars stay.
+
 ## 7.1 · December 22, 2026
 - Wreck & Relax is now **The Stash**. Finding what's hidden is the heart of the game, so the name says so.
 - The briefcase is now a duffel bag stuffed with cash. Solo mode is **Find the Stash**, and the detector you throw is now a **tracker**.

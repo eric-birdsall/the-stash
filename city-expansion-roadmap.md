@@ -246,6 +246,16 @@ Find the Briefcase became the main mode, so the game is now **The Stash**.
 - Test fix: the loadout test aimed the gravity gun at the house right after starting a solo search, but a solo search starts at the stash's neighborhood and can unload the house. It now calls `atHouse()` first.
 - [x] The GitHub repo is now `eric-birdsall/the-stash`, served at https://eric-birdsall.github.io/the-stash/, and the local folder is `Games/the-stash`. GitHub doesn't forward the old Pages address (`/wreck-and-relax/`).
 
+### V7.2 · Zen Mode goals (user request)
+
+- [x] Every level gets three goals, worked out from its own buildings by `goalPlan(zone)` in `work/game.js` (no hand-written list): wreck 15% of the level (2% of the city in Downtown), wreck 30% of its biggest building by piece count (Downtown: Crown Tower, Uptown), and wreck 5% of the level (0.5% in Downtown) within any 60 seconds.
+- [x] Targets came from the test harness: six charges wreck only 3–13% of a big building, while twelve tank-sized blasts wreck 36–99% of a landmark and 8–29% of its level.
+- [x] The 60-second goal is a rolling window: samples of the wrecked-piece count are kept, and the baseline is the last sample at least a minute old, so it can be retried any time without rebuilding.
+- [x] The HUD lists the goals under "% wrecked" with live progress; a gold banner marks each one finished; all three open a star screen (Keep wrecking · Enter, Next level, Maps · M).
+- [x] Stars are saved per level in localStorage `stash-stars` (`{"Old Town":[1,1,0]}`), shown on level cards in Zen Mode and in the Zen description in the menu. R rebuilds the level and starts a fresh run, keeping saved stars.
+- [x] Goals are off in searches, Hide & Seek, the benchmark, while menu pictures render, and while a building is generated (its builder temporarily swaps in its own pieces and total).
+- [x] New test `work/tests/zen72`; the full suite is now `cd work && sh suite72`.
+
 ### Decisions and notes from the build
 
 - **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.
@@ -306,4 +316,4 @@ Benchmark Web Workers for expensive simulation work and compare Rapier or Jolt w
    - Lower `bands.far` or `bands.near` in `work/game.js`.
    - Hide interior pieces in the near band as well.
    - If `worstFrame` points at physics, look at cheaper box contacts or fewer solver iterations for debris.
-4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite70`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts` and the menu pictures with `cd work && sh thumbs`.
+4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite72`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts` and the menu pictures with `cd work && sh thumbs`.
