@@ -211,6 +211,19 @@ Changes:
 - [x] The report's `map` field named every neighborhood level "Downtown". It now gives the neighborhood's name.
 - **Chrome result, whole Downtown map (same session continued, 415.5 s, 21,371 frames):** 120 FPS, p95 9.3 ms, worst 33.3 ms, 0 slow frames, physics 0.91 ms (p95 2.1), render 1.91 ms, 880 draw calls, 16,096 pieces loaded, 26 of 120 districts loaded, debris peaked at the 280 cap. The `worstFrame` breakdown was identical to the neighborhood run, so the worst frame came from earlier in the session and nothing on the full map was slower. Targets met on both.
 
+### Cleanup · Old standalone maps removed (user request)
+
+The House, Warehouse, Office, Apartments and Mall maps have been unreachable since V6.5. Their code is now gone:
+
+- [x] `mapId` is removed from `work/game.js`. Every level is the city: Downtown or one fenced neighborhood (`levelZone`).
+- [x] Removed the standalone landscape (trees, hills, clouds, the wooden fence, paths, the gray pad and warehouse lane lines), the per-map boundaries and camera limits, the old house/warehouse/office/apartments/mall start branch in `buildMap`, the small-map search props and utilities, the small-map index in `indexMap`, and the per-map location labels (office floors, apartment units, mall shops).
+- [x] Kept the `house`, `warehouse`, `office`, `apartments` and `mall` builders: City Center uses them as its first five districts.
+- [x] Best-time keys still start with `case-v1-5`, so saved records carry over.
+- [x] The diagnostics report's `map` field is `levelZone` or `Downtown`.
+- Tests: every old-map test was moved onto City Center, where those buildings stand (the house at the origin, the office at 0,−32, the apartments at 0,32, the warehouse at 36,32 and the mall at 36,−32). The harness (`work/check.py`) now starts in the city and provides `goTo(id)`, which puts the camera at a building's old start point and loads it, and `atHouse()`. Loops over the five old maps now loop over Downtown and a few neighborhood levels. Damage checks use `cityIntact()` instead of `parts.length`.
+- Tests now live in `work/tests/` and run with `cd work && sh suite70` (about 75 s, down from about 5 min). Run a single test with `sh one tests/<file>`. The old tests and suites are archived in `work/old-tests/`.
+- `game.js` went from 4,498 to 4,422 lines.
+
 ### Decisions and notes from the build
 
 - **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.
@@ -271,4 +284,4 @@ Benchmark Web Workers for expensive simulation work and compare Rapier or Jolt w
    - Lower `bands.far` or `bands.near` in `work/game.js`.
    - Hide interior pieces in the near band as well.
    - If `worstFrame` points at physics, look at cheaper box contacts or fewer solver iterations for debris.
-4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite68`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts`.
+4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite70`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts`.
