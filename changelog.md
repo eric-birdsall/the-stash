@@ -1,5 +1,8 @@
 # Wreck & Relax
 
+## 6.8 · December 22, 2026
+- Kids Mode has moved to Mini Games, where it's now called [Tumble Town](https://eric-birdsall.github.io/mini-games/?game=tumbletown). The Kids Mode link is gone from the menu, and the old Kids Mode address forwards there.
+
 ## 6.7 · December 22, 2026
 - Kids Mode's three buildings are now much bigger places, with about three times as many blocks spread over about six times the ground:
   - **Ice kingdom:** a walled courtyard with six crystal-topped towers, an arched gate, a two-tier keep with a spire, and two little ice houses.
