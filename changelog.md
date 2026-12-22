@@ -1,5 +1,9 @@
 # The Stash
 
+## 7.4 · December 22, 2026
+- Fixed: on most maps you couldn't get out of a vehicle once you were in it. E now works on every map.
+- "Press E to enter" now appears only when you're next to a vehicle. The message about yellow dots that never went away is gone.
+
 ## 7.3 · December 22, 2026
 - The main menu is now all about settings: map, difficulty and loadout sit together, and one big button starts the game.
 - The map is one of those settings. Click it to see all 22 maps, with the whole city first. Picking a map no longer starts a game, so you can still change your other settings.

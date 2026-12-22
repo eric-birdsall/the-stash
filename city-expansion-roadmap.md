@@ -264,6 +264,11 @@ Find the Briefcase became the main mode, so the game is now **The Stash**.
 - [x] `restartNote` warns when changed settings will end the current search or match.
 - [x] Checked in the preview browser in all three modes at 1024×768, 1280×620 and 800×700. The menu isn't part of the test harness, so check it by hand after changing it.
 
+### V7.4 · Vehicle prompt and exit fix (user request)
+
+- [x] The always-on "Yellow dots" hint is gone; "Press E to enter" shows only within reach of a vehicle.
+- [x] Leaving a vehicle still checked the old City Center bounds, so E did nothing on 19 of 22 maps. It now uses `cityBox`. New test `work/tests/cars74` enters and leaves every vehicle on every map; the full suite is now `cd work && sh suite74`.
+
 ### Decisions and notes from the build
 
 - **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.
@@ -324,4 +329,4 @@ Benchmark Web Workers for expensive simulation work and compare Rapier or Jolt w
    - Lower `bands.far` or `bands.near` in `work/game.js`.
    - Hide interior pieces in the near band as well.
    - If `worstFrame` points at physics, look at cheaper box contacts or fewer solver iterations for debris.
-4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite72`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts` and the menu pictures with `cd work && sh thumbs`.
+4. Backups of each milestone's sources are in `work/v58`, `v62`, `v63`, `v64` and `page58`, `page62`, `page63`, `page64`. Run all checks with `cd work && sh suite74`, and build with `cd work && sh build`. After changing any building, regenerate the counts with `cd work && sh counts` and the menu pictures with `cd work && sh thumbs`.
