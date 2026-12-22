@@ -2,7 +2,7 @@
 
 **Starting point** — V5.8, the briefcase reveal cutscene  
 **Current build** — V6.5: 109 buildings in 21 neighborhoods, each also playable as its own fenced level  
-**Status** — V6.4 is live on GitHub Pages. V6.5 is built and committed locally, but not pushed yet. V6.3 met every performance target in Chrome. V6.4 and V6.5 still need a Chrome benchmark.
+**Status** — V6.4 is live on GitHub Pages. V6.5 and V6.6 are built and committed locally, but not pushed yet. V6.3 met every performance target in Chrome. V6.4 and V6.5 still need a Chrome benchmark.
 
 ## Direction
 
@@ -181,6 +181,13 @@ Beyond about 30× the original area, revisit the Web Worker and physics engine o
 - [x] Map cards draw a plan sketch at once, then render a 3D view per level in the background and cache it in localStorage (about 0.8 MB).
 - Note: the old map code (`mapId` 0–4) stays in `game.js` because many older tests use it, but it is no longer in the menu. Remove it with those tests when convenient.
 - Tests: `cases65` loads every level and checks its fence, totals, backdrop, vehicle parking and search placement. Run all checks with `cd work && sh suite65`.
+
+### V6.6 · Minimap and big map (user request)
+
+- [x] The minimap follows the player at block scale, about 42 m across. N switches to neighborhood scale, about 130 m across. Streets, building outlines and names are drawn from the city plan by `drawPlan`, which the big map shares.
+- [x] Tab opens a full-screen map. Drag or WASD pans, the wheel or +/− zooms (out only as far as the whole level), and C centres on the player. Building names show when zoomed in and neighborhood names when zoomed out.
+- [x] Clicking drops a pin, which is clamped to the level. A red beam marks it in the world, the minimap shows its distance, and an arrow on the minimap's edge points to it when it is out of view. Pins clear when the level changes.
+- Tests: `cases66`. Run all checks with `cd work && sh suite66`.
 
 ### Decisions and notes from the build
 

@@ -1,5 +1,11 @@
 # Wreck & Relax
 
+## 6.6 · December 22, 2026
+- The minimap now follows you at about one block across, with streets, building outlines and names. Press N to switch to a neighborhood-wide view.
+- Press Tab for the big map. Drag or use WASD to move around, scroll or use +/− to zoom, and press C to centre on yourself. Zoomed out it shows neighborhood names, zoomed in it shows every building.
+- Click anywhere on the big map to drop a pin, and click the pin again to lift it. A red beam marks the spot in the city, the minimap shows the distance, and an arrow on the minimap's edge points the way when the pin is out of view.
+- The round clock keeps running while the big map is open.
+
 ## 6.5 · December 22, 2026
 - Every level is now part of the city. The map menu lists Downtown and each of its 21 neighborhoods, from City Center and Old Town to the Airport, Harbor and Uptown.
 - A neighborhood level fences in that neighborhood's blocks with a row of striped barriers. Any neighboring blocks inside the fence come along. The rest of the city stays on the skyline.
