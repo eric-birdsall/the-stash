@@ -1,4 +1,9 @@
-# Wreck & Relax
+# The Stash
+
+## 7.1 · December 22, 2026
+- Wreck & Relax is now **The Stash**. Finding what's hidden is the heart of the game, so the name says so.
+- The briefcase is now a duffel bag stuffed with cash. Solo mode is **Find the Stash**, and the detector you throw is now a **tracker**.
+- Zen Mode, Hide & Seek, your best times and your settings are unchanged.
 
 ## 7.0 · December 22, 2026
 - The level menu no longer stutters on your first visit. Its pictures now come ready-made with the game instead of being drawn one by one while the menu is open.

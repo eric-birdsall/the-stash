@@ -235,6 +235,17 @@ On a first visit (or after any version change) the menu rendered all 22 level ca
 - Checked in the preview browser: a first visit loads all 22 pictures and renders none live; with one picture removed, only that card is rendered.
 - The test harness (`work/check.py`) now seeds `Math.random`, so every run of `sh suite70` is identical. Unseeded, the tests moved onto City Center failed about one run in two (a gravity-gun grab and a district release check), because random hiding spots and debris landed differently each time.
 
+### V7.1 · Rebrand: The Stash (user request)
+
+Find the Briefcase became the main mode, so the game is now **The Stash**.
+
+- [x] Title, browser tab, menu logo, HUD label and changelog heading say The Stash. Solo mode is **Find the Stash**; Hide & Seek and Zen Mode keep their names.
+- [x] The briefcase is now a duffel bag of cash: a slate-blue bag with straps, a gold zipper, handles and three banded wads of bills on top. Its base sits where the briefcase's did, so placement and hit checks are unchanged. The hider's see-through outline matches the new shape, and the menu art is a matching SVG.
+- [x] Every player-facing "case"/"briefcase" is now "stash", and the thrown detector is a **tracker**. Round results say "Stash destroyed".
+- [x] Unchanged on purpose: the storage keys (`case-v1-…`, `case-kit-v1`, `wreck-…`), so best times, loadouts and settings carry over; internal names like `prize`, `caseOutline` and `round.detector`; old changelog entries.
+- Test fix: the loadout test aimed the gravity gun at the house right after starting a solo search, but a solo search starts at the stash's neighborhood and can unload the house. It now calls `atHouse()` first.
+- Not done yet: the GitHub repo and web address are still `wreck-and-relax`. Renaming them is a separate step that needs the user's go-ahead.
+
 ### Decisions and notes from the build
 
 - **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.
