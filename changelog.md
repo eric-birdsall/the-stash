@@ -1,5 +1,8 @@
 # The Stash
 
+## 7.8 · December 22, 2026
+- The wall around the circle in Downtown searches is now dark purple instead of amber.
+
 ## 7.7 · December 22, 2026
 - In Downtown searches, everything outside the circle now turns grey, so you can see at a glance which buildings are still in play.
 - The compass no longer shows a round marker for the circle. The gold band still shows its direction.

@@ -288,6 +288,10 @@ Find the Briefcase became the main mode, so the game is now **The Stash**.
 - [x] A tint added to the shared fog shader greys everything beyond the circle; `ringZone` holds the circle and strength, and `ringFrame` updates it. Off in every other mode. Materials with `fog:false` and the sky keep their color.
 - [x] Removed the round marker from the compass; the gold band and edge arrow stay.
 
+### V7.8 · Purple circle wall (user request)
+
+- [x] The world wall (`ringWall`) is dark purple. The circle on the maps and the compass band stay gold so they read on dark backgrounds.
+
 ### Decisions and notes from the build
 
 - **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.
