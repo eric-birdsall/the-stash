@@ -1,5 +1,10 @@
 # The Stash
 
+## 7.9 · December 22, 2026
+- The circle now warns you 5 seconds before it shrinks: an alert sounds, a banner counts down, the wall pulses and the circle flashes on the maps.
+- Each shrink takes 4 seconds instead of happening almost at once, so you can watch the wall close in.
+- The circle on the minimap and Tab map is now light purple, to match the wall.
+
 ## 7.8 · December 22, 2026
 - The wall around the circle in Downtown searches is now dark purple instead of amber.
 

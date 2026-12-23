@@ -292,6 +292,11 @@ Find the Briefcase became the main mode, so the game is now **The Stash**.
 
 - [x] The world wall (`ringWall`) is dark purple. The circle on the maps and the compass band stay gold so they read on dark backgrounds.
 
+### V7.9 · Shrink warning (user request)
+
+- [x] `ringWarning` (5 s) starts an alert sound, a countdown banner, a pulsing wall and a flashing map circle. `ringClosing` (4000 ms) is how long a shrink takes; it begins at the times in `ringTimes`.
+- [x] The circle and its arrow on the maps are light purple. The compass band stays gold.
+
 ### Decisions and notes from the build
 
 - **Targets (met in Chrome on V6.3):** 60 FPS minimum on high, 95th-percentile frame time at or under 20 ms, and no stall over 100 ms except during a map load or rebuild. Confirm or adjust these from Chrome results.
